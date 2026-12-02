@@ -8,7 +8,7 @@
     <!-- Google Fonts: Inter + Instrument Serif -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Smart Image Fallback (funziona sia in anteprima locale che su GitHub Pages) -->
     <script>
@@ -125,10 +125,10 @@
             outline: none;
         }
 
-        /* --- SCHERMATA INTRO PULITA: ATOMO 3D + SCRITTA OUTLINE IN PRIMO PIANO --- */
+        /* --- SCHERMATA INTRO STUDIO PREMIUM: ATOMO HD + SCRITTA OUTLINE --- */
         #intro-atom-stage {
             position: relative;
-            height: 135dvh;
+            height: 140dvh;
             width: 100%;
         }
         .intro-stage-sticky {
@@ -138,29 +138,47 @@
             width: 100%;
             overflow: hidden;
         }
+        /* Vignettatura ottica ultra-sottile per profondità cinematografica sulla sola intro */
+        .intro-studio-vignette {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(0, 82, 255, 0.08) 0%, transparent 48%),
+                radial-gradient(ellipse 85% 85% at 50% 50%, transparent 55%, rgba(3, 4, 8, 0.72) 100%);
+        }
+        /* Micro-firma pulita in alto sulla schermata iniziale (senza riquadri, scompare allo scroll) */
+        .intro-hud-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 20;
+            transition: opacity 0.35s ease;
+        }
 
         /* Trigger "Entra" minimalista e architettonico, centrato su ogni schermo */
         .intro-enter-cue {
             position: absolute;
-            bottom: max(1.75rem, env(safe-area-inset-bottom, 1.5rem));
+            bottom: max(1.85rem, env(safe-area-inset-bottom, 1.5rem));
             left: 50%;
             transform: translateX(-50%);
             z-index: 25;
             display: inline-flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.65rem;
-            color: rgba(237, 237, 237, 0.65);
+            gap: 0.7rem;
+            color: rgba(237, 237, 237, 0.68);
             text-decoration: none;
             cursor: pointer;
             transition: color 0.3s ease, opacity 0.35s ease, transform 0.35s ease;
         }
         .intro-enter-cue:hover {
-            color: #EDEDED;
+            color: #FFFFFF;
         }
         .enter-beam {
             width: 1px;
-            height: 36px;
+            height: 40px;
             background: rgba(237, 237, 237, 0.16);
             position: relative;
             overflow: hidden;
@@ -637,13 +655,33 @@
             <!-- ===================================================== -->
             <section id="intro-atom-stage" class="snap-stop-mobile">
                 <div class="intro-stage-sticky">
+                    <div class="intro-studio-vignette" aria-hidden="true"></div>
+
+                    <!-- Micro-firma pulita in alto: Logo + Science-Based Coaching (scompare allo scroll) -->
+                    <div id="intro-hud-layer" class="intro-hud-layer" aria-hidden="true">
+                        <div class="absolute top-6 md:top-9 left-1/2 -translate-x-1/2 flex items-center gap-3 whitespace-nowrap">
+                            <img
+                                src="logo.png"
+                                alt=""
+                                data-is-logo="true"
+                                data-fallbacks="./logo.png|Logo.png|LOGO.PNG|https://leverlabcoaching-sys.github.io/lever-landing-page/logo.png|https://leverlabcoaching-sys.github.io/logo.png"
+                                onerror="window.leverImgFallback(this)"
+                                class="h-5 md:h-6 w-auto object-contain opacity-90"
+                            >
+                            <span class="w-px h-3.5 bg-white/20"></span>
+                            <span class="text-[9px] md:text-[10px] font-semibold uppercase tracking-[0.34em] text-offwhite/60">
+                                Science-Based Coaching
+                            </span>
+                        </div>
+                    </div>
+
                     <!-- Testo accessibile nascosto visivamente per SEO/screen reader -->
                     <span class="sr-only">LEVER.LAB.COACHING</span>
 
                     <!-- Trigger minimalista in tema per entrare nell'homepage -->
                     <a href="#hero-section" id="intro-enter-btn" class="intro-enter-cue" aria-label="Entra nella homepage">
                         <span class="enter-beam"></span>
-                        <span class="text-[10px] font-bold uppercase tracking-[0.32em]">Entra</span>
+                        <span class="text-[9px] md:text-[10px] font-semibold uppercase tracking-[0.38em]">Entra</span>
                     </a>
                 </div>
             </section>
@@ -1894,6 +1932,7 @@
             const navLinks = document.querySelectorAll('.nav-link');
             const sideDots = document.querySelectorAll('.side-dot');
             const introEnterBtn = document.getElementById('intro-enter-btn');
+            const introHudLayer = document.getElementById('intro-hud-layer');
 
             // Mappa 6 esercizi 3D diversi — uno dedicato ad ogni sezione del sito:
             // 0 = Atomo 3D + Scritta LEVER.LAB.COACHING in primo piano (Intro)
@@ -1932,9 +1971,13 @@
                 const introTravel = introEl ? Math.max(vh * 0.95, introEl.offsetHeight * 0.94) : vh * 0.95;
                 introProgress = Math.min(1, Math.max(0, y / introTravel));
 
+                const hudOp = Math.max(0, 1 - introProgress * 3.0);
                 if (introEnterBtn) {
-                    introEnterBtn.style.opacity = String(Math.max(0, 1 - introProgress * 3.0));
+                    introEnterBtn.style.opacity = String(hudOp);
                     introEnterBtn.style.pointerEvents = introProgress < 0.28 ? 'auto' : 'none';
+                }
+                if (introHudLayer) {
+                    introHudLayer.style.opacity = String(hudOp);
                 }
 
                 // Navbar nascosta sull'Atomo, appare pulita quando si entra sull'Homepage
@@ -2398,96 +2441,635 @@
 
                     const renderer = new THREE.WebGLRenderer({
                         alpha: true,
-                        antialias: !isMobile,
+                        antialias: true,
                         powerPreference: 'high-performance'
                     });
                     renderer.setSize(window.innerWidth, window.innerHeight);
-                    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.4 : 2));
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.75 : 2));
+                    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                    renderer.toneMappingExposure = 1.18;
+                    renderer.outputEncoding = THREE.sRGBEncoding;
                     container.appendChild(renderer.domElement);
 
-                    // Luci per l'Atomo 3D
-                    scene.add(new THREE.AmbientLight(0xdbeafe, 0.6));
-                    const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
-                    keyLight.position.set(5, 6, 6);
+                    // -------------------------------------------------
+                    // STUDIO PROCEDURALE PMREM (RIFLESSI TITANIO, CROMO & VETRO AD ALTA DEFINIZIONE)
+                    // -------------------------------------------------
+                    try {
+                        const pmremGen = new THREE.PMREMGenerator(renderer);
+                        pmremGen.compileEquirectangularShader();
+                        const envScene = new THREE.Scene();
+                        envScene.background = new THREE.Color(0x05070e);
+
+                        // Softbox fotografici da studio: luce bianca zenitale + rim cobalto + controluce ghiaccio
+                        const softTop = new THREE.Mesh(
+                            new THREE.PlaneGeometry(16, 10),
+                            new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+                        );
+                        softTop.position.set(0, 8, 4);
+                        softTop.rotation.x = Math.PI / 2.2;
+                        envScene.add(softTop);
+
+                        const softLeft = new THREE.Mesh(
+                            new THREE.PlaneGeometry(12, 14),
+                            new THREE.MeshBasicMaterial({ color: 0x0066ff, side: THREE.DoubleSide })
+                        );
+                        softLeft.position.set(-9, 1, 2);
+                        softLeft.rotation.y = Math.PI / 2.1;
+                        envScene.add(softLeft);
+
+                        const softRight = new THREE.Mesh(
+                            new THREE.PlaneGeometry(10, 12),
+                            new THREE.MeshBasicMaterial({ color: 0xcfe2ff, side: THREE.DoubleSide })
+                        );
+                        softRight.position.set(9, 2, -2);
+                        softRight.rotation.y = -Math.PI / 2.2;
+                        envScene.add(softRight);
+
+                        const softBottom = new THREE.Mesh(
+                            new THREE.PlaneGeometry(14, 10),
+                            new THREE.MeshBasicMaterial({ color: 0x0a1e5e, side: THREE.DoubleSide })
+                        );
+                        softBottom.position.set(0, -8, 0);
+                        softBottom.rotation.x = -Math.PI / 2;
+                        envScene.add(softBottom);
+
+                        const envRT = pmremGen.fromScene(envScene, 0.04);
+                        scene.environment = envRT.texture;
+                        pmremGen.dispose();
+                    } catch (envErr) {
+                        console.warn('PMREM fallback:', envErr);
+                    }
+
+                    // Illuminazione di studio a 3 punti per scolpire ogni sfaccettatura dell'atomo
+                    scene.add(new THREE.AmbientLight(0xdbeafe, 0.35));
+                    const keyLight = new THREE.DirectionalLight(0xffffff, 1.9);
+                    keyLight.position.set(5, 7, 6);
                     scene.add(keyLight);
 
-                    const cobaltLight = new THREE.DirectionalLight(0x0052FF, 3.4);
-                    cobaltLight.position.set(-5, -4, 3);
+                    const cobaltLight = new THREE.DirectionalLight(0x0052FF, 3.8);
+                    cobaltLight.position.set(-6, -4, 4);
                     scene.add(cobaltLight);
 
+                    const rimLight = new THREE.DirectionalLight(0x93c5fd, 1.6);
+                    rimLight.position.set(2, -5, -7);
+                    scene.add(rimLight);
+
+                    // Helper sprite luminoso morbido (usato per nucleo, elettroni e aura)
+                    function createGlowSpriteTex(innerHex, midHex, outerRgba) {
+                        const c = document.createElement('canvas');
+                        c.width = 128; c.height = 128;
+                        const ctx = c.getContext('2d');
+                        const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 62);
+                        g.addColorStop(0.0, innerHex);
+                        g.addColorStop(0.24, midHex);
+                        g.addColorStop(0.58, outerRgba);
+                        g.addColorStop(1.0, 'rgba(0,82,255,0)');
+                        ctx.fillStyle = g;
+                        ctx.fillRect(0, 0, 128, 128);
+                        return new THREE.CanvasTexture(c);
+                    }
+
+                    const coreHaloTex = createGlowSpriteTex('rgba(255,255,255,0.95)', 'rgba(147,197,253,0.52)', 'rgba(0,82,255,0.16)');
+                    const elecHaloTex = createGlowSpriteTex('rgba(255,255,255,1)', 'rgba(147,197,253,0.75)', 'rgba(0,82,255,0.22)');
+
                     // -------------------------------------------------
-                    // A. ATOMO ICONICO LEVER CENTRATO (SCHERMATA INIZIALE)
+                    // A. ATOMO ICONICO LEVER AD ALTA DEFINIZIONE (STUDIO GRADE)
+                    //    - Nucleo energetico interno + gabbia geodesica 80 facce titanio
+                    //    - Bordi cobalto di precisione + nodi atomici ai vertici
+                    //    - Guscio ottico Liquid-Glass con shader Fresnel
+                    //    - 3 Orbite a doppio binario + tacche di precisione + elettroni con scia luminosa
                     // -------------------------------------------------
                     const atomGroup = new THREE.Group();
                     atomGroup.position.set(0, 0, 0);
                     scene.add(atomGroup);
 
-                    const coreMat = new THREE.MeshStandardMaterial({
-                        color: 0xEDEDED, roughness: 0.14, metalness: 0.9,
-                        flatShading: true, transparent: true, opacity: 1
-                    });
-                    const ringDarkMat = new THREE.MeshStandardMaterial({
-                        color: 0x1a2236, roughness: 0.35, metalness: 0.9,
-                        transparent: true, opacity: 1
-                    });
-                    const ringCobaltMat = new THREE.MeshStandardMaterial({
-                        color: 0x0052FF, emissive: 0x0040cc, emissiveIntensity: 1.2,
-                        roughness: 0.2, metalness: 0.7, transparent: true, opacity: 1
-                    });
-                    const electronMat = new THREE.MeshBasicMaterial({
-                        color: 0x93c5fd, transparent: true, opacity: 1
-                    });
+                    // Registro centralizzato opacità: ogni singolo layer dell'atomo si dissolve in perfetta sincronia!
+                    const atomFadeItems = [];
+                    function regFade(mat, baseOpacity) {
+                        mat.opacity = baseOpacity;
+                        atomFadeItems.push({ mat, base: baseOpacity, isShader: false });
+                        return mat;
+                    }
 
-                    const seg = isMobile ? 48 : 88;
                     const atomScaleBase = isMobile ? 0.86 : 1.04;
-                    const icosahedron = new THREE.Mesh(new THREE.IcosahedronGeometry(1.62, 0), coreMat);
-                    atomGroup.add(icosahedron);
+                    const ringRadSeg = isMobile ? 20 : 28;
+                    const ringTubSeg = isMobile ? 112 : 180;
 
+                    // 1) Aura volumetrica discreta dietro l'atleta nel nucleo
+                    const coreAuraMat = regFade(new THREE.SpriteMaterial({
+                        map: coreHaloTex,
+                        color: 0x2563eb,
+                        transparent: true,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    }), 0.40);
+                    const coreAuraSprite = new THREE.Sprite(coreAuraMat);
+                    coreAuraSprite.scale.set(4.5, 4.5, 1);
+                    atomGroup.add(coreAuraSprite);
+
+                    // 2) NUCLEO ATLETICO 3D: UOMO STILIZZATO DI PUNTINI + FILAMENTI BIOMECCANICI
+                    //    CHE ESEGUE UN BARBELL THRUSTER (FRONT SQUAT -> OVERHEAD PRESS) DENTRO L'ATOMO
+                    const coreAthleteGroup = new THREE.Group();
+                    coreAthleteGroup.scale.setScalar(0.50);
+                    coreAthleteGroup.position.set(0, 0.04, 0);
+                    coreAthleteGroup.rotation.y = 0.34; // 3/4 atletico che valorizza squat e spinta verticale
+                    atomGroup.add(coreAthleteGroup);
+
+                    const CORE_COUNT = isMobile ? 760 : 1240;
+                    const coreAthletePos = new Float32Array(CORE_COUNT * 3);
+                    const coreAthleteCol = new Float32Array(CORE_COUNT * 3);
+                    const coreAthleteMeta = new Array(CORE_COUNT);
+
+                    let cSeed = 1337;
+                    function cRand() {
+                        cSeed = (cSeed * 1664525 + 1013904223) % 4294967296;
+                        return cSeed / 4294967296;
+                    }
+
+                    const colBodyWhite  = new THREE.Color(0xf8fafc);
+                    const colBodyIce    = new THREE.Color(0x93c5fd);
+                    const colBodyCobalt = new THREE.Color(0x0052FF);
+                    const colPlateBlue  = new THREE.Color(0x3b82f6);
+
+                    for (let i = 0; i < CORE_COUNT; i++) {
+                        const r = cRand();
+                        let segId = 1;
+                        if (r < 0.08) segId = 0;        // testa
+                        else if (r < 0.29) segId = 1;   // torso a V
+                        else if (r < 0.365) segId = 2;  // braccio sx
+                        else if (r < 0.435) segId = 3;  // avambraccio sx
+                        else if (r < 0.51) segId = 4;   // braccio dx
+                        else if (r < 0.58) segId = 5;   // avambraccio dx
+                        else if (r < 0.66) segId = 6;   // coscia sx
+                        else if (r < 0.72) segId = 7;   // polpaccio sx
+                        else if (r < 0.80) segId = 8;   // coscia dx
+                        else if (r < 0.86) segId = 9;   // polpaccio dx
+                        else if (r < 0.91) segId = 10;  // asta bilanciere olimpico
+                        else if (r < 0.945) segId = 11; // dischi lato sinistro
+                        else if (r < 0.98) segId = 12;  // dischi lato destro
+                        else segId = 13;                // anello pedana sotto i piedi
+
+                        coreAthleteMeta[i] = {
+                            segId,
+                            u: cRand(),
+                            ang: cRand() * Math.PI * 2,
+                            rad: 0.68 + cRand() * 0.32,
+                            v: Math.acos(2 * cRand() - 1)
+                        };
+
+                        let col;
+                        if (segId === 10) {
+                            col = colBodyWhite; // asta brillante
+                        } else if (segId === 11 || segId === 12) {
+                            col = cRand() < 0.65 ? colBodyCobalt : colPlateBlue; // dischi blu cobalto LEVER
+                        } else if (segId === 13) {
+                            col = colPlateBlue;
+                        } else {
+                            const p = cRand();
+                            col = p < 0.44 ? colBodyIce : (p < 0.76 ? colBodyWhite : colBodyCobalt);
+                        }
+                        coreAthleteCol[i * 3]     = col.r;
+                        coreAthleteCol[i * 3 + 1] = col.g;
+                        coreAthleteCol[i * 3 + 2] = col.b;
+                    }
+
+                    const coreAthleteGeo = new THREE.BufferGeometry();
+                    coreAthleteGeo.setAttribute('position', new THREE.BufferAttribute(coreAthletePos, 3));
+                    coreAthleteGeo.setAttribute('color', new THREE.BufferAttribute(coreAthleteCol, 3));
+                    const coreAthleteMat = regFade(new THREE.PointsMaterial({
+                        size: isMobile ? 0.11 : 0.095,
+                        map: elecHaloTex,
+                        vertexColors: true,
+                        transparent: true,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    }), 0.95);
+                    const coreAthletePoints = new THREE.Points(coreAthleteGeo, coreAthleteMat);
+                    coreAthleteGroup.add(coreAthletePoints);
+
+                    // Filamenti biomeccanici e nodi articolari del nucleo atletico
+                    const CJ = {
+                        head: [0,0,0], neck: [0,0,0], pelvis: [0,0,0],
+                        shL: [0,0,0], elL: [0,0,0], wrL: [0,0,0],
+                        shR: [0,0,0], elR: [0,0,0], wrR: [0,0,0],
+                        hipL: [0,0,0], knL: [0,0,0], anL: [0,0,0],
+                        hipR: [0,0,0], knR: [0,0,0], anR: [0,0,0],
+                        barL: [0,0,0], barR: [0,0,0]
+                    };
+                    const coreBonePairs = [
+                        ['head', 'neck'], ['neck', 'shL'], ['neck', 'shR'],
+                        ['shL', 'shR'], ['shL', 'pelvis'], ['shR', 'pelvis'], ['neck', 'pelvis'],
+                        ['shL', 'elL'], ['elL', 'wrL'],
+                        ['shR', 'elR'], ['elR', 'wrR'],
+                        ['pelvis', 'hipL'], ['pelvis', 'hipR'], ['hipL', 'hipR'],
+                        ['hipL', 'knL'], ['knL', 'anL'],
+                        ['hipR', 'knR'], ['knR', 'anR'],
+                        ['shL', 'hipL'], ['shR', 'hipR'],
+                        ['barL', 'wrL'], ['wrL', 'wrR'], ['wrR', 'barR']
+                    ];
+                    const coreSkelPos = new Float32Array(coreBonePairs.length * 2 * 3);
+                    const coreSkelGeo = new THREE.BufferGeometry();
+                    coreSkelGeo.setAttribute('position', new THREE.BufferAttribute(coreSkelPos, 3));
+                    const coreSkelMat = regFade(new THREE.LineBasicMaterial({
+                        color: 0x60a5fa,
+                        transparent: true,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    }), 0.56);
+                    const coreSkeletonLines = new THREE.LineSegments(coreSkelGeo, coreSkelMat);
+                    coreAthleteGroup.add(coreSkeletonLines);
+
+                    const coreJointKeys = ['head','neck','shL','shR','elL','elR','wrL','wrR','pelvis','hipL','hipR','knL','knR','anL','anR','barL','barR'];
+                    const coreJointPos = new Float32Array(coreJointKeys.length * 3);
+                    const coreJointGeo = new THREE.BufferGeometry();
+                    coreJointGeo.setAttribute('position', new THREE.BufferAttribute(coreJointPos, 3));
+                    const coreJointMat = regFade(new THREE.PointsMaterial({
+                        size: isMobile ? 0.22 : 0.18,
+                        map: elecHaloTex,
+                        color: 0xe0f2fe,
+                        transparent: true,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    }), 0.96);
+                    const coreJointDots = new THREE.Points(coreJointGeo, coreJointMat);
+                    coreAthleteGroup.add(coreJointDots);
+
+                    const coreLimbFrames = {};
+                    const coreTorsoFrame = { rx: 1, ry: 0, rz: 0, fx: 0, fy: 0, fz: 1 };
+
+                    function cSet(arr, x, y, z) { arr[0] = x; arr[1] = y; arr[2] = z; }
+
+                    function computeCoreTubeBasis(key, pA, pB) {
+                        let dx = pB[0] - pA[0], dy = pB[1] - pA[1], dz = pB[2] - pA[2];
+                        const len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+                        dx /= len; dy /= len; dz /= len;
+                        const refX = Math.abs(dy) > 0.85 ? 1 : 0;
+                        const refY = Math.abs(dy) > 0.85 ? 0 : 1;
+                        let ux = -dz * refY;
+                        let uy = dz * refX;
+                        let uz = dx * refY - dy * refX;
+                        const uLen = Math.sqrt(ux * ux + uy * uy + uz * uz) || 1;
+                        ux /= uLen; uy /= uLen; uz /= uLen;
+                        const vx = dy * uz - dz * uy;
+                        const vy = dz * ux - dx * uz;
+                        const vz = dx * uy - dy * ux;
+                        if (!coreLimbFrames[key]) coreLimbFrames[key] = { ux:0, uy:0, uz:0, vx:0, vy:0, vz:0 };
+                        const f = coreLimbFrames[key];
+                        f.ux = ux; f.uy = uy; f.uz = uz; f.vx = vx; f.vy = vy; f.vz = vz;
+                    }
+
+                    function fillCoreTube(i3, key, pA, pB, u, ang, r) {
+                        const f = coreLimbFrames[key];
+                        const mx = pA[0] + (pB[0] - pA[0]) * u;
+                        const my = pA[1] + (pB[1] - pA[1]) * u;
+                        const mz = pA[2] + (pB[2] - pA[2]) * u;
+                        const c = Math.cos(ang) * r, s = Math.sin(ang) * r;
+                        coreAthletePos[i3]     = mx + f.ux * c + f.vx * s;
+                        coreAthletePos[i3 + 1] = my + f.uy * c + f.vy * s;
+                        coreAthletePos[i3 + 2] = mz + f.uz * c + f.vz * s;
+                    }
+
+                    function updateCoreAthletePose(t) {
+                        // Ciclo continuo Barbell Thruster: Front Squat profondo <-> Spinta Overhead Press
+                        const wave = Math.sin(t * 1.38); // -1 (fondo squat) -> 0 (front rack in piedi) -> +1 (overhead lockout)
+                        const rawSq = Math.max(0, -wave);
+                        const rawPr = Math.max(0, wave);
+                        const squat = rawSq * rawSq * (3 - 2 * rawSq);
+                        const press = rawPr * rawPr * (3 - 2 * rawPr);
+
+                        cSet(CJ.anL, -0.60, -3.45, 0.0);
+                        cSet(CJ.anR,  0.60, -3.45, 0.0);
+                        cSet(CJ.knL, -0.64 - squat * 0.10, -1.88 - squat * 0.34, 0.14 + squat * 0.90);
+                        cSet(CJ.knR,  0.64 + squat * 0.10, -1.88 - squat * 0.34, 0.14 + squat * 0.90);
+
+                        const hipY = -0.38 - squat * 1.44;
+                        const hipZ = -0.04 - squat * 0.86;
+                        cSet(CJ.hipL, -0.46, hipY, hipZ);
+                        cSet(CJ.hipR,  0.46, hipY, hipZ);
+                        cSet(CJ.pelvis, 0, hipY + 0.04, hipZ);
+
+                        // Busto fiero da Front Squat che si estende completamente nella spinta sopra la testa
+                        const trunkTilt = 0.05 + squat * 0.34 - press * 0.04;
+                        const trunkLen = 2.18;
+                        const neckY = hipY + Math.cos(trunkTilt) * trunkLen;
+                        const neckZ = hipZ + Math.sin(trunkTilt) * trunkLen;
+                        cSet(CJ.neck, 0, neckY, neckZ);
+                        cSet(CJ.head, 0, neckY + 0.58, neckZ + 0.06);
+
+                        const shY = neckY - 0.18 + press * 0.10;
+                        const shZ = neckZ - 0.04;
+                        cSet(CJ.shL, -1.04, shY, shZ);
+                        cSet(CJ.shR,  1.04, shY, shZ);
+
+                        // Bilanciere olimpico: parte sui deltoidi anteriori (front rack) e sale in verticale perfetta!
+                        const rackY = shY + 0.06;
+                        const rackZ = shZ + 0.40;
+                        const barY = rackY + press * 1.98;
+                        const barZ = rackZ * (1 - press) + (shZ + 0.05) * press;
+                        const gripX = 1.38 - press * 0.08;
+
+                        cSet(CJ.wrL, -gripX, barY, barZ);
+                        cSet(CJ.wrR,  gripX, barY, barZ);
+                        cSet(CJ.barL, -2.65, barY, barZ);
+                        cSet(CJ.barR,  2.65, barY, barZ);
+
+                        // Gomiti alti in Front Rack -> distesi verso l'alto in Overhead Press
+                        const elX = 1.42 - press * 0.16;
+                        const elY = (shY - 0.54 + squat * 0.16) * (1 - press) + (shY + 1.02) * press;
+                        const elZ = (rackZ + 0.36) * (1 - press) + (barZ + 0.02) * press;
+                        cSet(CJ.elL, -elX, elY, elZ);
+                        cSet(CJ.elR,  elX, elY, elZ);
+
+                        // Aggiorna linee scheletro e nodi
+                        for (let b = 0; b < coreBonePairs.length; b++) {
+                            const a = CJ[coreBonePairs[b][0]], c = CJ[coreBonePairs[b][1]];
+                            const idx = b * 6;
+                            coreSkelPos[idx]     = a[0]; coreSkelPos[idx + 1] = a[1]; coreSkelPos[idx + 2] = a[2];
+                            coreSkelPos[idx + 3] = c[0]; coreSkelPos[idx + 4] = c[1]; coreSkelPos[idx + 5] = c[2];
+                        }
+                        coreSkelGeo.attributes.position.needsUpdate = true;
+
+                        for (let k = 0; k < coreJointKeys.length; k++) {
+                            const pt = CJ[coreJointKeys[k]];
+                            coreJointPos[k * 3] = pt[0]; coreJointPos[k * 3 + 1] = pt[1]; coreJointPos[k * 3 + 2] = pt[2];
+                        }
+                        coreJointGeo.attributes.position.needsUpdate = true;
+
+                        // Basi 3D del torso e degli arti
+                        let sx = CJ.neck[0] - CJ.pelvis[0], sy = CJ.neck[1] - CJ.pelvis[1], sz = CJ.neck[2] - CJ.pelvis[2];
+                        const sLen = Math.sqrt(sx * sx + sy * sy + sz * sz) || 1;
+                        sx /= sLen; sy /= sLen; sz /= sLen;
+                        let rx = CJ.shR[0] - CJ.shL[0], ry = CJ.shR[1] - CJ.shL[1], rz = CJ.shR[2] - CJ.shL[2];
+                        const rLen = Math.sqrt(rx * rx + ry * ry + rz * rz) || 1;
+                        rx /= rLen; ry /= rLen; rz /= rLen;
+                        let fx = ry * sz - rz * sy, fy = rz * sx - rx * sz, fz = rx * sy - ry * sx;
+                        const fLen = Math.sqrt(fx * fx + fy * fy + fz * fz) || 1;
+                        coreTorsoFrame.rx = rx; coreTorsoFrame.ry = ry; coreTorsoFrame.rz = rz;
+                        coreTorsoFrame.fx = fx / fLen; coreTorsoFrame.fy = fy / fLen; coreTorsoFrame.fz = fz / fLen;
+
+                        computeCoreTubeBasis(2, CJ.shL, CJ.elL);
+                        computeCoreTubeBasis(3, CJ.elL, CJ.wrL);
+                        computeCoreTubeBasis(4, CJ.shR, CJ.elR);
+                        computeCoreTubeBasis(5, CJ.elR, CJ.wrR);
+                        computeCoreTubeBasis(6, CJ.hipL, CJ.knL);
+                        computeCoreTubeBasis(7, CJ.knL, CJ.anL);
+                        computeCoreTubeBasis(8, CJ.hipR, CJ.knR);
+                        computeCoreTubeBasis(9, CJ.knR, CJ.anR);
+
+                        // Popola i puntini del nucleo atletico
+                        for (let i = 0; i < CORE_COUNT; i++) {
+                            const m = coreAthleteMeta[i];
+                            const i3 = i * 3;
+                            const s = m.segId;
+                            if (s === 0) {
+                                coreAthletePos[i3]     = CJ.head[0] + 0.44 * Math.sin(m.v) * Math.cos(m.ang);
+                                coreAthletePos[i3 + 1] = CJ.head[1] + 0.48 * Math.cos(m.v);
+                                coreAthletePos[i3 + 2] = CJ.head[2] + 0.46 * Math.sin(m.v) * Math.sin(m.ang);
+                            } else if (s === 1) {
+                                const mx = CJ.pelvis[0] + (CJ.neck[0] - CJ.pelvis[0]) * m.u;
+                                const my = CJ.pelvis[1] + (CJ.neck[1] - CJ.pelvis[1]) * m.u;
+                                const mz = CJ.pelvis[2] + (CJ.neck[2] - CJ.pelvis[2]) * m.u;
+                                const cw = Math.cos(m.ang) * (0.48 + m.u * 0.60) * m.rad;
+                                const sd = Math.sin(m.ang) * (0.30 + m.u * 0.16) * m.rad;
+                                coreAthletePos[i3]     = mx + coreTorsoFrame.rx * cw + coreTorsoFrame.fx * sd;
+                                coreAthletePos[i3 + 1] = my + coreTorsoFrame.ry * cw + coreTorsoFrame.fy * sd;
+                                coreAthletePos[i3 + 2] = mz + coreTorsoFrame.rz * cw + coreTorsoFrame.fz * sd;
+                            } else if (s === 2) { fillCoreTube(i3, 2, CJ.shL, CJ.elL, m.u, m.ang, 0.22 * m.rad); }
+                            else if (s === 3) { fillCoreTube(i3, 3, CJ.elL, CJ.wrL, m.u, m.ang, 0.17 * m.rad); }
+                            else if (s === 4) { fillCoreTube(i3, 4, CJ.shR, CJ.elR, m.u, m.ang, 0.22 * m.rad); }
+                            else if (s === 5) { fillCoreTube(i3, 5, CJ.elR, CJ.wrR, m.u, m.ang, 0.17 * m.rad); }
+                            else if (s === 6) { fillCoreTube(i3, 6, CJ.hipL, CJ.knL, m.u, m.ang, (0.34 - m.u * 0.08) * m.rad); }
+                            else if (s === 7) { fillCoreTube(i3, 7, CJ.knL, CJ.anL, m.u, m.ang, (0.23 - m.u * 0.08) * m.rad); }
+                            else if (s === 8) { fillCoreTube(i3, 8, CJ.hipR, CJ.knR, m.u, m.ang, (0.34 - m.u * 0.08) * m.rad); }
+                            else if (s === 9) { fillCoreTube(i3, 9, CJ.knR, CJ.anR, m.u, m.ang, (0.23 - m.u * 0.08) * m.rad); }
+                            else if (s === 10) {
+                                // Asta bilanciere olimpico
+                                coreAthletePos[i3]     = CJ.barL[0] + (CJ.barR[0] - CJ.barL[0]) * m.u;
+                                coreAthletePos[i3 + 1] = CJ.barL[1] + Math.cos(m.ang) * 0.06;
+                                coreAthletePos[i3 + 2] = CJ.barL[2] + Math.sin(m.ang) * 0.06;
+                            } else if (s === 11 || s === 12) {
+                                // Dischi bumper olimpici sui due lati del bilanciere
+                                const baseP = s === 11 ? CJ.barL : CJ.barR;
+                                const dir = s === 11 ? 1 : -1;
+                                const r = Math.sqrt(m.u) * 0.76;
+                                coreAthletePos[i3]     = baseP[0] + dir * (0.18 + (m.rad - 0.68) * 0.42);
+                                coreAthletePos[i3 + 1] = baseP[1] + Math.cos(m.ang) * r;
+                                coreAthletePos[i3 + 2] = baseP[2] + Math.sin(m.ang) * r;
+                            } else {
+                                // Pedana circolare luminosa sotto i piedi
+                                const r = 1.18 + m.u * 0.24;
+                                coreAthletePos[i3]     = Math.cos(m.ang) * r;
+                                coreAthletePos[i3 + 1] = -3.52;
+                                coreAthletePos[i3 + 2] = Math.sin(m.ang) * r;
+                            }
+                        }
+                        coreAthleteGeo.attributes.position.needsUpdate = true;
+                    }
+                    updateCoreAthletePose(0);
+
+                    // 5) Materiali metallici & ottici HD per le 3 Orbite
+                    const ringTitaniumMat = regFade(new THREE.MeshPhysicalMaterial({
+                        color: 0xdbe6ff,
+                        metalness: 0.96,
+                        roughness: 0.14,
+                        clearcoat: 1.0,
+                        clearcoatRoughness: 0.06,
+                        envMapIntensity: 2.4,
+                        transparent: true
+                    }), 0.98);
+
+                    const ringObsidianMat = regFade(new THREE.MeshPhysicalMaterial({
+                        color: 0x242d42,
+                        metalness: 0.96,
+                        roughness: 0.13,
+                        clearcoat: 1.0,
+                        clearcoatRoughness: 0.06,
+                        envMapIntensity: 2.5,
+                        transparent: true
+                    }), 0.98);
+
+                    const ringCobaltMat = regFade(new THREE.MeshPhysicalMaterial({
+                        color: 0x0052FF,
+                        emissive: 0x0048f0,
+                        emissiveIntensity: 1.25,
+                        metalness: 0.70,
+                        roughness: 0.14,
+                        clearcoat: 1.0,
+                        clearcoatRoughness: 0.06,
+                        envMapIntensity: 2.0,
+                        transparent: true
+                    }), 0.98);
+
+                    const hairTrackBlueMat = regFade(new THREE.MeshBasicMaterial({
+                        color: 0x60a5fa,
+                        transparent: true,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    }), 0.34);
+
+                    const hairTrackWhiteMat = regFade(new THREE.MeshBasicMaterial({
+                        color: 0xe2e8f0,
+                        transparent: true,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    }), 0.24);
+
+                    const ticksMat = regFade(new THREE.LineBasicMaterial({
+                        color: 0x93c5fd,
+                        transparent: true,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    }), 0.30);
+
+                    const electronCoreMat = regFade(new THREE.MeshBasicMaterial({
+                        color: 0xffffff,
+                        transparent: true
+                    }), 1.0);
+
+                    const electronShellMat = regFade(new THREE.MeshPhysicalMaterial({
+                        color: 0x3b82f6,
+                        emissive: 0x0052FF,
+                        emissiveIntensity: 1.4,
+                        roughness: 0.1,
+                        metalness: 0.2,
+                        transparent: true
+                    }), 0.72);
+
+                    // Helper: crea un assemblaggio elettrone HD + scia orbitale luminosa a dissolvenza
+                    function buildElectronWithTrail(radius, startAngle, dir, trailHex, haloHex) {
+                        const holder = new THREE.Group();
+                        const ex = Math.cos(startAngle) * radius;
+                        const ez = Math.sin(startAngle) * radius;
+
+                        const core = new THREE.Mesh(new THREE.SphereGeometry(0.088, 20, 20), electronCoreMat);
+                        core.position.set(ex, 0, ez);
+
+                        const shell = new THREE.Mesh(new THREE.SphereGeometry(0.145, 20, 20), electronShellMat);
+                        shell.position.set(ex, 0, ez);
+
+                        const haloMat = regFade(new THREE.SpriteMaterial({
+                            map: elecHaloTex,
+                            color: haloHex,
+                            transparent: true,
+                            blending: THREE.AdditiveBlending,
+                            depthWrite: false
+                        }), 0.92);
+                        const halo = new THREE.Sprite(haloMat);
+                        halo.position.set(ex, 0, ez);
+                        halo.scale.set(0.95, 0.95, 1);
+
+                        // Scia curva lungo l'orbita dietro l'elettrone (68° di arco luminoso)
+                        const TRAIL_STEPS = 34;
+                        const trailSpan = 1.18; // ~68 gradi
+                        const trailPos = new Float32Array((TRAIL_STEPS + 1) * 3);
+                        const trailCol = new Float32Array((TRAIL_STEPS + 1) * 3);
+                        const cStart = new THREE.Color(0xffffff);
+                        const cMid   = new THREE.Color(trailHex);
+                        const cEnd   = new THREE.Color(0x000000);
+                        const tmpCol = new THREE.Color();
+
+                        for (let s = 0; s <= TRAIL_STEPS; s++) {
+                            const frac = s / TRAIL_STEPS; // 0 = testa elettrone, 1 = coda spenta
+                            const ang = startAngle - dir * frac * trailSpan;
+                            trailPos[s * 3]     = Math.cos(ang) * radius;
+                            trailPos[s * 3 + 1] = 0;
+                            trailPos[s * 3 + 2] = Math.sin(ang) * radius;
+
+                            const fade = Math.pow(1 - frac, 2.2);
+                            tmpCol.copy(frac < 0.25 ? cStart : cMid).lerp(cEnd, 1 - fade);
+                            trailCol[s * 3]     = tmpCol.r;
+                            trailCol[s * 3 + 1] = tmpCol.g;
+                            trailCol[s * 3 + 2] = tmpCol.b;
+                        }
+                        const trailGeo = new THREE.BufferGeometry();
+                        trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
+                        trailGeo.setAttribute('color', new THREE.BufferAttribute(trailCol, 3));
+                        const trailMat = regFade(new THREE.LineBasicMaterial({
+                            vertexColors: true,
+                            transparent: true,
+                            blending: THREE.AdditiveBlending,
+                            depthWrite: false
+                        }), 0.90);
+                        const trailLine = new THREE.Line(trailGeo, trailMat);
+
+                        holder.add(trailLine, shell, core, halo);
+                        return holder;
+                    }
+
+                    // Helper: tacche di precisione ingegneristiche lungo l'anello principale
+                    function buildPrecisionTicks(radius, count, tickLen) {
+                        const arr = new Float32Array(count * 6);
+                        for (let k = 0; k < count; k++) {
+                            const a = (k / count) * Math.PI * 2;
+                            const c = Math.cos(a), s = Math.sin(a);
+                            const rIn = radius - tickLen * 0.5;
+                            const rOut = radius + tickLen * (k % 6 === 0 ? 1.15 : 0.45);
+                            arr[k * 6]     = c * rIn;  arr[k * 6 + 1] = 0; arr[k * 6 + 2] = s * rIn;
+                            arr[k * 6 + 3] = c * rOut; arr[k * 6 + 4] = 0; arr[k * 6 + 5] = s * rOut;
+                        }
+                        const g = new THREE.BufferGeometry();
+                        g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+                        return new THREE.LineSegments(g, ticksMat);
+                    }
+
+                    // ORBITA 1: Titanio Spazzolato + binario interno + tacche di precisione
                     const orbit1 = new THREE.Group();
-                    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(3.0, 0.03, 12, seg), ringDarkMat);
+                    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.98, 0.030, ringRadSeg, ringTubSeg), ringTitaniumMat);
                     ring1.rotation.x = Math.PI / 2;
-                    const elec1 = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), electronMat);
-                    elec1.position.set(3.0, 0, 0);
-                    orbit1.add(ring1, elec1);
-                    orbit1.rotation.set(0.42, 0.22, 0.3);
+                    const ring1Sub = new THREE.Mesh(new THREE.TorusGeometry(2.83, 0.008, 10, ringTubSeg), hairTrackBlueMat);
+                    ring1Sub.rotation.x = Math.PI / 2;
+                    orbit1.add(
+                        ring1,
+                        ring1Sub,
+                        buildPrecisionTicks(2.83, 48, 0.08),
+                        buildElectronWithTrail(2.98, 0.0, -1, 0x60a5fa, 0x93c5fd)
+                    );
+                    orbit1.rotation.set(0.42, 0.22, 0.30);
                     atomGroup.add(orbit1);
 
+                    // ORBITA 2: Cromo Ossidiana + binario esterno cobalto
                     const orbit2 = new THREE.Group();
-                    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.48, 0.018, 12, seg), coreMat);
+                    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.46, 0.024, ringRadSeg, ringTubSeg), ringObsidianMat);
                     ring2.rotation.x = Math.PI / 2;
-                    const elec2 = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), ringCobaltMat);
-                    elec2.position.set(-3.48, 0, 0);
-                    orbit2.add(ring2, elec2);
-                    orbit2.rotation.set(-0.55, 0.85, -0.4);
+                    const ring2Sub = new THREE.Mesh(new THREE.TorusGeometry(3.58, 0.009, 10, ringTubSeg), hairTrackBlueMat);
+                    ring2Sub.rotation.x = Math.PI / 2;
+                    orbit2.add(
+                        ring2,
+                        ring2Sub,
+                        buildElectronWithTrail(3.46, Math.PI, 1, 0x0052FF, 0x3b82f6)
+                    );
+                    orbit2.rotation.set(-0.55, 0.85, -0.40);
                     atomGroup.add(orbit2);
 
+                    // ORBITA 3: Firma Blu Cobalto LEVER + binario platino sottile
                     const orbit3 = new THREE.Group();
-                    const ring3 = new THREE.Mesh(new THREE.TorusGeometry(2.72, 0.038, 12, seg), ringCobaltMat);
+                    const ring3 = new THREE.Mesh(new THREE.TorusGeometry(2.64, 0.036, ringRadSeg, ringTubSeg), ringCobaltMat);
                     ring3.rotation.x = Math.PI / 2;
-                    const elec3 = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), electronMat);
-                    elec3.position.set(0, 0, 2.72);
-                    orbit3.add(ring3, elec3);
-                    orbit3.rotation.set(0.95, -0.6, 0.5);
+                    const ring3Sub = new THREE.Mesh(new THREE.TorusGeometry(2.76, 0.007, 10, ringTubSeg), hairTrackWhiteMat);
+                    ring3Sub.rotation.x = Math.PI / 2;
+                    orbit3.add(
+                        ring3,
+                        ring3Sub,
+                        buildElectronWithTrail(2.64, Math.PI * 0.5, -1, 0x93c5fd, 0xdbeafe)
+                    );
+                    orbit3.rotation.set(0.95, -0.60, 0.50);
                     atomGroup.add(orbit3);
 
                     // -------------------------------------------------
-                    // A2. SCRITTA 3D "LEVER.LAB.COACHING" (SOLO BORDI BIANCHI)
-                    //     - IN PRIMO PIANO DAVANTI ALL'ATOMO (z = +wrapRadius)
+                    // A2. SCRITTA 3D "LEVER.LAB.COACHING" (SOLO BORDI BIANCHI, FONT OUTFIT)
+                    //     - STESSA STRUTTURA IN PRIMO PIANO DAVANTI ALL'ATOMO (z = +wrapRadius)
                     //     - SU SMARTPHONE VA A CAPO: "LEVER.LAB" / "COACHING"
-                    //     - ALLO SCROLL SI ARROTOLA A 360° ATTORNO ALL'ATOMO,
-                    //       COMPIE UNA ROTAZIONE LUNGA 3D E SCOMPARE CON L'ATOMO
+                    //     - ALLO SCROLL SI ARROTOLA A 360° ATTORNO ALL'ATOMO E SCOMPARE CON ESSO
                     // -------------------------------------------------
                     const textCanvas = document.createElement('canvas');
                     const textCtx = textCanvas.getContext('2d');
-                    let textAspect = 2560 / 384;
+                    let textAspect = 3072 / 448;
                     let isStackedBrandText = false;
 
                     function strokeTrackedLine(ctx, str, centerX, centerY, fontSize, tracking, maxAllowedW, lineWidth) {
-                        ctx.font = `800 ${fontSize}px Inter, -apple-system, BlinkMacSystemFont, sans-serif`;
+                        ctx.font = `600 ${fontSize}px "Outfit", Inter, -apple-system, BlinkMacSystemFont, sans-serif`;
                         ctx.textBaseline = 'middle';
                         ctx.textAlign = 'left';
-                        ctx.strokeStyle = '#FFFFFF';
-                        ctx.lineWidth = lineWidth;
                         ctx.lineJoin = 'round';
                         ctx.lineCap = 'round';
                         ctx.miterLimit = 2;
@@ -2500,10 +3082,30 @@
                             totalW += w + (i < str.length - 1 ? tracking : 0);
                         }
                         const scaleX = totalW > maxAllowedW ? (maxAllowedW / totalW) : 1;
+
+                        // Pass 1: micro-luminescenza ottica sul bordo (effetto vetro inciso al laser)
                         ctx.save();
                         ctx.translate(centerX, centerY);
                         ctx.scale(scaleX, 1);
+                        ctx.strokeStyle = 'rgba(219, 234, 254, 0.42)';
+                        ctx.lineWidth = lineWidth * 1.45;
+                        ctx.shadowColor = 'rgba(147, 197, 253, 0.45)';
+                        ctx.shadowBlur = 14;
                         let cursor = -totalW / 2;
+                        for (let i = 0; i < str.length; i++) {
+                            ctx.strokeText(str[i], cursor, 4);
+                            cursor += widths[i] + tracking;
+                        }
+                        ctx.restore();
+
+                        // Pass 2: bordo bianco puro ultra-nitido
+                        ctx.save();
+                        ctx.translate(centerX, centerY);
+                        ctx.scale(scaleX, 1);
+                        ctx.strokeStyle = '#FFFFFF';
+                        ctx.lineWidth = lineWidth;
+                        ctx.shadowBlur = 0;
+                        cursor = -totalW / 2;
                         for (let i = 0; i < str.length; i++) {
                             ctx.strokeText(str[i], cursor, 4);
                             cursor += widths[i] + tracking;
@@ -2521,20 +3123,20 @@
                         isStackedBrandText = narrow;
 
                         if (narrow) {
-                            // Smartphone / schermo stretto: 2 righe pulite e grandi ("LEVER.LAB" + a capo "COACHING")
-                            textCanvas.width = 1600;
-                            textCanvas.height = 560;
+                            // Smartphone / schermo stretto: 2 righe pulite ("LEVER.LAB" + a capo "COACHING")
+                            textCanvas.width = 1800;
+                            textCanvas.height = 640;
                             textAspect = textCanvas.width / textCanvas.height;
                             textCtx.clearRect(0, 0, textCanvas.width, textCanvas.height);
-                            strokeTrackedLine(textCtx, 'LEVER.LAB', 800, 178, 178, 16, 1440, 4.4);
-                            strokeTrackedLine(textCtx, 'COACHING',  800, 392, 178, 16, 1440, 4.4);
+                            strokeTrackedLine(textCtx, 'LEVER.LAB', 900, 204, 198, 22, 1620, 4.2);
+                            strokeTrackedLine(textCtx, 'COACHING',  900, 444, 198, 22, 1620, 4.2);
                         } else {
                             // Desktop / Tablet landscape: riga singola "LEVER.LAB.COACHING"
-                            textCanvas.width = 2560;
-                            textCanvas.height = 384;
+                            textCanvas.width = 3072;
+                            textCanvas.height = 448;
                             textAspect = textCanvas.width / textCanvas.height;
                             textCtx.clearRect(0, 0, textCanvas.width, textCanvas.height);
-                            strokeTrackedLine(textCtx, 'LEVER.LAB.COACHING', 1280, 192, 168, 18, 2360, 3.6);
+                            strokeTrackedLine(textCtx, 'LEVER.LAB.COACHING', 1536, 224, 196, 24, 2820, 3.8);
                         }
                         brandTextTex.needsUpdate = true;
                     }
@@ -2657,33 +3259,22 @@
                         return seed / 4294967296;
                     }
 
-                    // Forma 0: Atomo particellare orbitale
+                    // Forma 0: Polvere di particelle distribuita lungo le 3 orbite (lascia il nucleo atletico 100% nitido!)
                     for (let i = 0; i < COUNT; i++) {
                         const i3 = i * 3;
-                        let x, y, z;
-                        if (rand() < 0.26) {
-                            const u = rand() * Math.PI * 2;
-                            const v = Math.acos(2 * rand() - 1);
-                            const r = (1.75 + rand() * 0.45) * atomScaleBase;
-                            x = r * Math.sin(v) * Math.cos(u);
-                            y = r * Math.sin(v) * Math.sin(u);
-                            z = r * Math.cos(v);
-                        } else {
-                            const orb = i % 3;
-                            const ang = rand() * Math.PI * 2;
-                            const rad = ((orb === 0 ? 3.1 : orb === 1 ? 3.6 : 2.8) + (rand() - 0.5) * 0.24) * atomScaleBase;
-                            let ox = Math.cos(ang) * rad;
-                            let oy = (rand() - 0.5) * 0.14;
-                            let oz = Math.sin(ang) * rad;
-                            const tilt = orb === 0 ? 0.5 : orb === 1 ? -0.65 : 1.05;
-                            const yaw  = orb === 0 ? 0.3 : orb === 1 ? 1.2 : -0.9;
-                            const y1 = oy * Math.cos(tilt) - oz * Math.sin(tilt);
-                            const z1 = oy * Math.sin(tilt) + oz * Math.cos(tilt);
-                            x = ox * Math.cos(yaw) + z1 * Math.sin(yaw);
-                            y = y1;
-                            z = -ox * Math.sin(yaw) + z1 * Math.cos(yaw);
-                        }
-                        atomParticleShape[i3] = x; atomParticleShape[i3 + 1] = y; atomParticleShape[i3 + 2] = z;
+                        const orb = i % 3;
+                        const ang = rand() * Math.PI * 2;
+                        const rad = ((orb === 0 ? 3.12 : orb === 1 ? 3.64 : 2.80) + (rand() - 0.5) * 0.28) * atomScaleBase;
+                        const ox = Math.cos(ang) * rad;
+                        const oy = (rand() - 0.5) * 0.16;
+                        const oz = Math.sin(ang) * rad;
+                        const tilt = orb === 0 ? 0.50 : orb === 1 ? -0.65 : 1.05;
+                        const yaw  = orb === 0 ? 0.30 : orb === 1 ? 1.20 : -0.90;
+                        const y1 = oy * Math.cos(tilt) - oz * Math.sin(tilt);
+                        const z1 = oy * Math.sin(tilt) + oz * Math.cos(tilt);
+                        atomParticleShape[i3]     = ox * Math.cos(yaw) + z1 * Math.sin(yaw);
+                        atomParticleShape[i3 + 1] = y1;
+                        atomParticleShape[i3 + 2] = -ox * Math.sin(yaw) + z1 * Math.cos(yaw);
                     }
 
                     // -------------------------------------------------
@@ -3419,14 +4010,23 @@
                         brandTextGroup.visible = dissolveAlpha > 0.01;
 
                         if (atomGroup.visible) {
-                            // Opacità sincronizzata: atomo e scritta scompaiono esattamente insieme
-                            coreMat.opacity = dissolveAlpha;
-                            ringDarkMat.opacity = dissolveAlpha;
-                            ringCobaltMat.opacity = dissolveAlpha;
-                            electronMat.opacity = dissolveAlpha;
+                            // Aggiorna la cinematica dell'atleta stilizzato dentro il nucleo dell'atomo
+                            updateCoreAthletePose(t);
 
-                            // Scritta in PRIMO PIANO nitida (0.94 -> 0.96 durante l'arrotolamento) e dissolvenza sincronizzata
-                            brandTextMat.opacity = (0.94 + wrapAmount * 0.04) * dissolveAlpha;
+                            // Opacità sincronizzata su TUTTI i layer dell'atomo (atleta nucleo, orbite HD, tacche, scie elettroni)
+                            const corePulse = 1 + Math.sin(t * 2.1) * 0.04;
+                            for (let f = 0; f < atomFadeItems.length; f++) {
+                                const item = atomFadeItems[f];
+                                if (item.isShader) {
+                                    item.mat.uniforms.uOpacity.value = item.base * dissolveAlpha;
+                                } else {
+                                    item.mat.opacity = item.base * dissolveAlpha;
+                                }
+                            }
+                            coreAuraSprite.scale.set(4.5 * corePulse, 4.5 * corePulse, 1);
+
+                            // Scritta in PRIMO PIANO nitida (0.95 -> 0.99 durante l'arrotolamento) e dissolvenza sincronizzata
+                            brandTextMat.opacity = (0.95 + wrapAmount * 0.04) * dissolveAlpha;
 
                             const floatY = Math.sin(t * 0.85) * 0.14;
 
@@ -3441,11 +4041,9 @@
                             atomGroup.rotation.z += ((introProgress * 0.42) - atomGroup.rotation.z) * 0.11;
 
                             const orbitBoost = 1 + introProgress * 6.5;
-                            icosahedron.rotation.y -= 0.005 * orbitBoost;
-                            icosahedron.rotation.z += 0.0025 * orbitBoost;
-                            orbit1.rotation.y += 0.013 * orbitBoost;
-                            orbit2.rotation.y -= 0.011 * orbitBoost;
-                            orbit3.rotation.y += 0.015 * orbitBoost;
+                            orbit1.rotation.y += 0.014 * orbitBoost;
+                            orbit2.rotation.y -= 0.012 * orbitBoost;
+                            orbit3.rotation.y += 0.016 * orbitBoost;
 
                             // Scritta LEVER.LAB.COACHING: parte in primo piano, si arrotola 360° dietro/attorno all'atomo
                             // e compie una rotazione prolungata marcata (~2.25 giri completi) prima di dissolversi insieme all'atomo
