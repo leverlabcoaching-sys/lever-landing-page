@@ -10,7 +10,18 @@
 <meta property="og:description" content="Science-Based Online Coaching. Biomeccanica applicata, programmazione personalizzata e monitoraggio data-driven.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="logo.png">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+  (function () {
+    var d = document.documentElement; d.classList.add('js');
+    try {
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!rm && !location.hash) {
+        d.classList.add('intro-active');
+        window.__leverIntroT = setTimeout(function () { d.classList.remove('intro-active'); }, 7000);
+      }
+    } catch (e) {}
+  })();
+</script>
 
 <!-- GOOGLE FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,7 +129,15 @@ strong { font-weight: 600; color: var(--offwhite); }
   font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
   color: var(--muted);
 }
-.eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--cobalt); flex: none; }
+.eyebrow::before {
+  content: ""; width: 26px; height: 10px; flex: none;
+  background:
+    linear-gradient(var(--cobalt), var(--cobalt)) 0 50% / 100% 1.5px no-repeat,
+    linear-gradient(var(--cobalt), var(--cobalt)) 4px 50% / 3px 10px no-repeat,
+    linear-gradient(var(--cobalt), var(--cobalt)) calc(100% - 4px) 50% / 3px 10px no-repeat,
+    linear-gradient(var(--cobalt-3), var(--cobalt-3)) 8px 50% / 2px 6px no-repeat,
+    linear-gradient(var(--cobalt-3), var(--cobalt-3)) calc(100% - 8px) 50% / 2px 6px no-repeat;
+}
 .h2 {
   margin: 20px 0 0;
   font-weight: 800; font-size: clamp(42px, 6.4vw, 92px);
@@ -189,6 +208,45 @@ strong { font-weight: 600; color: var(--offwhite); }
 .js .split .w { display: inline-block; opacity: 0; transform: translate3d(0, .42em, 0); transition: opacity .9s var(--ease), transform 1s var(--ease), filter .9s var(--ease); transition-delay: calc(var(--i) * 45ms + var(--d, 0s)); }
 @media (hover: hover) and (pointer: fine) { .js .split .w { filter: blur(10px); } }
 .js .split.in .w { opacity: 1; transform: none; filter: none; }
+
+/* =====================================================================
+   INTRO · ATLETA OLOGRAMMA → ESPLOSIONE → HOME
+   ===================================================================== */
+.intro {
+  position: fixed; inset: 0; z-index: 300; display: none; overflow: hidden; touch-action: none;
+}
+.intro::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 48% at 50% 64%, rgba(0,82,255,0.22), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(147,197,253,0.035) 0 1px, transparent 1px 4px),
+    var(--asphalt);
+  transition: opacity .85s var(--ease);
+}
+.intro-active .intro { display: block; }
+.intro.exploded { pointer-events: none; }
+.intro.exploded::before { opacity: 0; }
+#intro-canvas { position: absolute; inset: 0; z-index: 2; }
+.intro-word {
+  position: absolute; left: 0; right: 0; top: 45%; z-index: 1; pointer-events: none;
+  text-align: center; white-space: nowrap; font-weight: 900; letter-spacing: -0.06em; line-height: .8;
+  font-size: clamp(90px, 27vw, 380px);
+  opacity: 0; transform: translate3d(0, -44%, 0) scale(.96); filter: blur(12px);
+  transition: opacity 1s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease);
+}
+.intro-word.show { opacity: 1; transform: translate3d(0, -50%, 0); filter: blur(0); }
+.intro-word.boom { opacity: 0; transform: translate3d(0, -50%, 0) scale(1.7); filter: blur(14px); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.75,.2,1), filter .7s ease; }
+.iw-o { color: transparent; -webkit-text-stroke: 1.5px rgba(237,237,237,0.16); }
+.iw-f {
+  position: absolute; inset: 0; color: transparent;
+  background: linear-gradient(180deg, rgba(96,165,250,.55) 0%, rgba(0,82,255,.5) 45%, rgba(0,54,179,.42) 100%); -webkit-background-clip: text; background-clip: text;
+  clip-path: inset(calc(100% - var(--fill, -12%)) -8% -8% -8%);
+}
+.intro-active:not(.intro-released), .intro-active:not(.intro-released) body { overflow: hidden; }
+.intro-active:not(.intro-released) .hero .ht-in,
+.intro-active:not(.intro-released) .hero .ht-serif,
+.intro-active:not(.intro-released) .hero .hero-bottom,
+.intro-active:not(.intro-released) .hero .badge { animation-play-state: paused !important; }
 
 /* =====================================================================
    PROGRESS BAR + NAVBAR
@@ -437,8 +495,13 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: ve
 .tool-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
 .tool .btn { margin-top: 18px; width: 100%; min-height: 56px; }
 .result { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.result-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.result-main { min-width: 0; }
+.calc-holo { position: relative; flex: none; width: clamp(92px, 32%, 210px); aspect-ratio: 5 / 6; margin: -18px -6px -8px 0; }
+@media (max-width: 359px) { #calc-result { font-size: 54px; } .result-row { gap: 4px; } }
+.calc-holo canvas, .gym-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #calc-title { font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cobalt-3); }
-#calc-result { margin-top: 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(76px, 10vw, 132px); line-height: .9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+#calc-result { margin-top: 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(62px, 9.6vw, 128px); line-height: .9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 #calc-result .unit { font-size: .26em; font-weight: 500; letter-spacing: 0; color: var(--cobalt-3); margin-left: .12em; }
 #calc-result.is-empty { color: var(--faint); }
 #calc-result.is-empty .unit { color: var(--dim); }
@@ -533,6 +596,11 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: ve
 .results-cta { margin-top: 44px; display: flex; justify-content: center; }
 .link-cta { display: inline-flex; align-items: center; gap: 10px; padding: 14px 4px; font-size: clamp(15px, 1.4vw, 18px); font-weight: 600; letter-spacing: -0.01em; border-bottom: 1px solid rgba(0,82,255,.6); transition: color .3s, border-color .3s, gap .4s var(--ease); text-align: center; }
 @media (hover: hover) { .link-cta:hover { color: #fff; border-color: var(--cobalt-3); gap: 14px; } }
+
+/* ---------- Fascia palestra (ologrammi) ---------- */
+.gym-band { margin-top: clamp(28px, 4vw, 56px); }
+.gym-band .marquee { margin-top: 0; }
+.gym-stage { position: relative; height: clamp(190px, 30vw, 380px); margin-bottom: -6px; }
 
 /* ---------- Marquee ---------- */
 .marquee { position: relative; overflow: hidden; margin-top: clamp(80px, 10vw, 140px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(20px, 3vw, 34px) 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -743,6 +811,11 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: ve
 </style>
 </head>
 <body>
+<!-- INTRO: atleta ologramma (squat) che esplode e apre la Home. Un tocco/scroll la salta. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-word" id="intro-word"><span class="iw-o">LEVER</span><span class="iw-f">LEVER</span></div>
+  <canvas id="intro-canvas"></canvas>
+</div>
 <div class="ambient" aria-hidden="true"></div>
 <div id="read-progress" aria-hidden="true"></div>
 
@@ -933,8 +1006,13 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: ve
       <button type="button" id="calc-btn" class="btn btn-cobalt">Elabora Proiezione</button>
 
       <div class="result" aria-live="polite">
-        <div id="calc-title">1RM Stimato</div>
-        <div id="calc-result" class="is-empty">--<span class="unit">kg</span></div>
+        <div class="result-row">
+          <div class="result-main">
+            <div id="calc-title">1RM Stimato</div>
+            <div id="calc-result" class="is-empty">--<span class="unit">kg</span></div>
+          </div>
+          <div class="calc-holo" aria-hidden="true"><canvas id="holo-calc"></canvas></div>
+        </div>
         <div id="calc-warning" class="hidden"></div>
       </div>
 
@@ -1130,6 +1208,8 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: ve
     </div>
   </div>
 
+  <div class="gym-band">
+  <div class="container"><div class="gym-stage" id="gym-stage" aria-hidden="true"><canvas id="holo-trio"></canvas></div></div>
   <div class="marquee" id="marquee">
     <div class="marquee-track">
       <div class="marquee-group">
@@ -1139,6 +1219,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: ve
         <span>Lever Lab Coaching</span> <span class="s">•</span> <span class="o">Biomeccanica Applicata</span> <span class="s">•</span> <span>Programmazione Su Misura</span> <span class="s">•</span> <span class="o">Data Tracking</span> <span class="s">•</span> <span>Ipertrofia &amp; Forza</span> <span class="s">•</span>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -1497,6 +1578,7 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: ve
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var lerp = function (a, b, t) { return a + (b - a) * t; };
   var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var INTRO_ACTIVE = document.documentElement.classList.contains('intro-active');
   function safe(fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } }
   function onView(el, cb, opts) {
     if (!el) return;
@@ -1818,13 +1900,538 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: ve
   function loop(now) {
     var dt = Math.min(0.05, (now - lastT) / 1000 || 0.016); lastT = now;
     var any = false;
-    for (var i = 0; i < atoms.length; i++) { var a = atoms[i]; if (a.active) { any = true; a.update(dt); a.draw(); } }
+    if (!INTRO_ACTIVE) for (var i = 0; i < atoms.length; i++) { var a = atoms[i]; if (a.active) { any = true; a.update(dt); a.draw(); } }
     if (any) requestAnimationFrame(loop); else running = false;
   }
-  function kick() { if (!running && !REDUCED) { running = true; lastT = performance.now(); requestAnimationFrame(loop); } }
+  function kick() { if (!running && !REDUCED && !INTRO_ACTIVE) { running = true; lastT = performance.now(); requestAnimationFrame(loop); } }
   function watchAtom(atom, el) {
     atoms.push(atom);
     onView(el, function (vis) { atom.active = vis; if (vis) { kick(); if (REDUCED) atom.draw(); } }, { rootMargin: '80px 0px' });
+  }
+
+  /* ================================================================
+     4b. ATLETA OLOGRAMMA · corpo di particelle + cinematica (IK a due ossa)
+         Esercizi: squat, stacco, lento avanti, panca piana
+     ================================================================ */
+  var Holo = (function () {
+    var BD = { shin: 0.45, thigh: 0.46, torso: 0.5, neck: 0.09, head: 0.105, ua: 0.3, fa: 0.29 };
+    var TAU = Math.PI * 2;
+    function V(x, y, z) { return [x, y, z || 0]; }
+    function add(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+    function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+    function mul(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
+    function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function len(a) { return Math.sqrt(dot(a, a)); }
+    function nrm(a) { var l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+    function crs(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+    function sm(t) { return t * t * (3 - 2 * t); }
+    // IK a due ossa: da A verso C con lunghezze L1/L2, il gomito/ginocchio va verso "pole"
+    function ik(A, C, L1, L2, pole) {
+      var d = sub(C, A), dl = len(d) || 1e-4, mx = (L1 + L2) * 0.998;
+      var dir = mul(d, 1 / dl);
+      if (dl > mx) { C = add(A, mul(dir, mx)); dl = mx; }
+      var a = (L1 * L1 - L2 * L2 + dl * dl) / (2 * dl), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+      var p = nrm(sub(pole, mul(dir, dot(pole, dir))));
+      return [add(add(A, mul(dir, a)), mul(p, h)), C];
+    }
+    // Una ripetizione: 0 = posizione alta, 1 = posizione bassa (eccentrica → pausa → concentrica → pausa)
+    function repDepth(t) {
+      t = t - Math.floor(t);
+      if (t < 0.42) return sm(t / 0.42);
+      if (t < 0.5) return 1;
+      if (t < 0.88) return 1 - sm((t - 0.5) / 0.38);
+      return 0;
+    }
+
+    function torso(P, pel, up) {
+      P.pel = pel; P.up = up;
+      P.chest = add(pel, mul(up, BD.torso));
+      P.headC = add(P.chest, mul(up, BD.neck + BD.head));
+      for (var s = 0; s < 2; s++) P.sh[s] = add(P.chest, V(0, -0.025, 0.19 * (s ? 1 : -1)));
+    }
+    function legs(P, ankX, pole, fz) {
+      for (var s = 0; s < 2; s++) {
+        var g = s ? 1 : -1;
+        var hip = add(P.pel, V(0, -0.02, 0.1 * g));
+        var r = ik(hip, V(ankX, 0.08, fz * g), BD.thigh, BD.shin, V(pole[0], pole[1], pole[2] * g));
+        P.hip[s] = hip; P.kn[s] = r[0]; P.an[s] = r[1];
+        P.heel[s] = add(r[1], V(-0.06, -0.072, 0)); P.toe[s] = add(r[1], V(0.17, -0.076, 0.035 * g));
+      }
+    }
+    function arms(P, target, grip, pole) {
+      for (var s = 0; s < 2; s++) {
+        var g = s ? 1 : -1;
+        var r = ik(P.sh[s], V(target[0], target[1], grip * g), BD.ua, BD.fa, V(pole[0], pole[1], pole[2] * g));
+        P.el[s] = r[0]; P.ha[s] = r[1];
+      }
+      P.bar = V((P.ha[0][0] + P.ha[1][0]) / 2, (P.ha[0][1] + P.ha[1][1]) / 2, 0);
+    }
+
+    var EX = {
+      squat: function (d, P) {
+        var px = lerp(0.01, -0.23, d), py = lerp(0.99, 0.45, d);
+        var phi = Math.asin(clamp((0.07 - px) / BD.torso, 0.06, 0.8));
+        torso(P, V(px, py, 0), V(Math.sin(phi), Math.cos(phi), 0));
+        legs(P, 0, V(1, 0, 0.3), 0.13);
+        var back = V(-Math.cos(phi), Math.sin(phi), 0);
+        var bar = add(add(P.chest, mul(back, 0.085)), mul(P.up, -0.03));
+        arms(P, bar, 0.36, V(back[0] * 0.5, -1, 0.35));
+        P.bar = bar;
+      },
+      deadlift: function (d, P) {
+        var phi = lerp(0.04, 1.0, d);
+        torso(P, V(lerp(0, -0.32, d), lerp(0.99, 0.58, d), 0), V(Math.sin(phi), Math.cos(phi), 0));
+        legs(P, 0, V(1, 0, 0.15), 0.13);
+        arms(P, V(0.09, lerp(0.88, 0.225, d), 0), 0.25, V(-0.4, 0, 1));
+      },
+      press: function (d, P) {
+        var s = 1 - d;
+        torso(P, V(0, 0.99, 0), nrm(V(-0.035 * d, 1, 0)));
+        legs(P, 0, V(1, 0, 0.1), 0.13);
+        var by = lerp(1.43, 2.07, s);
+        arms(P, V(lerp(0.14, 0, s) + 0.045 * Math.sin(Math.PI * s), by, 0), 0.25,
+          V(lerp(1, 0, s), lerp(-1.2, -0.2, s), lerp(0.35, 1, s)));
+        var bump = Math.exp(-Math.pow((by - 1.66) / 0.13, 2));
+        P.headC = add(P.headC, V(-0.06 * bump, 0, 0));
+      },
+      bench: function (d, P) {
+        var pel = V(0.2, 0.58, 0);
+        torso(P, pel, nrm(sub(V(-0.29, 0.61, 0), pel)));
+        P.headC = add(P.headC, V(0, -0.03, 0));
+        legs(P, 0.66, V(0.3, 1, 0.25), 0.24);
+        arms(P, V(-0.2, lerp(1.17, 0.75, d), 0), 0.38, V(0.25, -1, 0.9));
+      }
+    };
+    var CENTER = { squat: 0, deadlift: 0, press: 0, bench: 0.1 };
+
+    // Parti del corpo: tipo (0 osso, 1 tronco, 2 testa, 3 bilanciere, 4 disco), giunti, raggi, peso particelle
+    var PARTS = [];
+    function part(k, a, b, s, r0, r1, w) { PARTS.push({ k: k, a: a, b: b, s: s, r0: r0, r1: r1, w: w }); }
+    part(1, 'pel', 'chest', -1, 0, 0, 0.2);
+    part(2, 'headC', null, -1, BD.head, 0, 0.075);
+    part(0, 'chest', 'headC', -1, 0.045, 0.04, 0.012);
+    for (var side = 0; side < 2; side++) {
+      part(0, 'sh', 'el', side, 0.05, 0.042, 0.042);
+      part(0, 'el', 'ha', side, 0.04, 0.03, 0.036);
+      part(0, 'hip', 'kn', side, 0.078, 0.056, 0.062);
+      part(0, 'kn', 'an', side, 0.056, 0.038, 0.048);
+      part(0, 'heel', 'toe', side, 0.034, 0.026, 0.02);
+    }
+    part(3, 'bar', null, -1, 0.62, 0.014, 0.05);
+    [-0.49, -0.43, 0.43, 0.49].forEach(function (z, i) { part(4, 'bar', null, z, (i === 0 || i === 3) ? 0.2 : 0.225, 0, 0.055); });
+    var NP = PARTS.length;
+    // Linee dello scheletro (rendono la silhouette leggibile anche in piccolo)
+    var BONES = [['pel', -1, 'chest', -1], ['chest', -1, 'headC', -1]];
+    for (side = 0; side < 2; side++) {
+      BONES.push(['chest', -1, 'sh', side], ['sh', side, 'el', side], ['el', side, 'ha', side],
+        ['pel', -1, 'hip', side], ['hip', side, 'kn', side], ['kn', side, 'an', side], ['heel', side, 'toe', side]);
+    }
+    function J(P, name, s) { return s >= 0 && P[name].length === 2 && typeof P[name][0] !== 'number' ? P[name][s] : P[name]; }
+
+    var COLS = ['rgba(37,99,235,0.5)', 'rgba(59,130,246,0.8)', 'rgba(130,178,255,0.95)', 'rgba(228,238,255,1)'];
+
+    function Figure(ex, n) {
+      this.ex = EX[ex] ? ex : 'squat'; this.n = n; this.t = 0;
+      this.P = { sh: [], el: [], ha: [], hip: [], kn: [], an: [], heel: [], toe: [] };
+      var tw = 0, j, i, k = 0;
+      for (j = 0; j < NP; j++) tw += PARTS[j].w;
+      this.pi = new Uint8Array(n); this.u = new Float32Array(n); this.ang = new Float32Array(n); this.rf = new Float32Array(n);
+      for (j = 0; j < NP; j++) {
+        var cnt = Math.round(n * PARTS[j].w / tw);
+        for (i = 0; i < cnt && k < n; i++, k++) this.seed(k, j, (i + Math.random()) / cnt);
+      }
+      for (; k < n; k++) this.seed(k, 0, Math.random());
+      this.X = new Float32Array(n); this.Y = new Float32Array(n); this.Z = new Float32Array(n);
+      this.sx = new Float32Array(n); this.sy = new Float32Array(n); this.ss = new Float32Array(n);
+      this.b = new Uint8Array(n);
+      this.F = []; for (j = 0; j < NP; j++) this.F.push({ ax: 0, ay: 0, az: 0, dx: 0, dy: 0, dz: 0, e1: [0, 0, 1], e2: [0, 1, 0] });
+      this.pose(0);
+    }
+    Figure.prototype.seed = function (k, j, u) {
+      this.pi[k] = j; this.u[k] = u; this.ang[k] = Math.random() * TAU;
+      this.rf[k] = Math.random() < 0.78 ? 1 : 0.3 + Math.random() * 0.6;
+    };
+    Figure.prototype.pose = function (d) { this.d = d; EX[this.ex](d, this.P); };
+    Figure.prototype.setEx = function (ex) { if (EX[ex] && ex !== this.ex) { this.ex = ex; this.pose(this.d || 0); return true; } return false; };
+    Figure.prototype.step = function (dt, speed) { this.t += dt * (speed || 0.85); this.pose(repDepth(this.t)); };
+
+    // Proietta e disegna. cam: { cx, gy, unit, yaw, pitch, D }  ·  o: { alpha, build, scan, jit, dot, white, lines }
+    Figure.prototype.render = function (ctx, cam, o) {
+      var P = this.P, F = this.F, n = this.n, j, i;
+      for (j = 0; j < NP; j++) {
+        var pt = PARTS[j], f = F[j], A = J(P, pt.a, pt.s);
+        if (pt.k === 3 || pt.k === 4) {
+          f.ax = A[0]; f.ay = A[1]; f.az = pt.k === 4 ? pt.s : 0;
+          continue;
+        }
+        f.ax = A[0]; f.ay = A[1]; f.az = A[2];
+        if (pt.k === 2) continue;
+        var B = J(P, pt.b, pt.s), D = sub(B, A), Dn = nrm(D);
+        f.dx = D[0]; f.dy = D[1]; f.dz = D[2];
+        var e1 = crs(Dn, [0, 0, 1]);
+        if (len(e1) < 1e-3) e1 = [1, 0, 0];
+        e1 = nrm(e1);
+        if (pt.k === 1) { f.e1 = [0, 0, 1]; f.e2 = e1; }
+        else { f.e1 = e1; f.e2 = nrm(crs(Dn, e1)); }
+      }
+      var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      var ox = CENTER[this.ex] || 0, unit = cam.unit, Dd = cam.D, cxp = cam.cx, cyc = cam.gy - 0.95 * unit;
+      var build = o.build == null ? 9 : o.build, scan = o.scan == null ? -9 : o.scan, jit = o.jit || 0;
+      var X = this.X, Y = this.Y, Z = this.Z, SX = this.sx, SY = this.sy, SS = this.ss, Bk = this.b;
+      var pi = this.pi, U = this.u, AN = this.ang, RF = this.rf;
+      for (i = 0; i < n; i++) {
+        var pj = pi[i], p = PARTS[pj], fr = F[pj], u = U[i], a = AN[i], r = RF[i], wx, wy, wz, c = Math.cos(a), s = Math.sin(a);
+        if (p.k === 0) {
+          var rr = (p.r0 + (p.r1 - p.r0) * u) * r;
+          wx = fr.ax + fr.dx * u + (fr.e1[0] * c + fr.e2[0] * s) * rr;
+          wy = fr.ay + fr.dy * u + (fr.e1[1] * c + fr.e2[1] * s) * rr;
+          wz = fr.az + fr.dz * u + (fr.e1[2] * c + fr.e2[2] * s) * rr;
+        } else if (p.k === 1) {
+          var lat = (0.14 + 0.07 * u * u) * (u > 0.9 ? 1 - (u - 0.9) * 2.6 : 1) * r, dep = (0.1 + 0.016 * u) * r;
+          wx = fr.ax + fr.dx * u + fr.e2[0] * s * dep;
+          wy = fr.ay + fr.dy * u + fr.e2[1] * s * dep;
+          wz = fr.az + fr.dz * u + c * lat;
+        } else if (p.k === 2) {
+          var ct = 1 - 2 * u, st = Math.sqrt(1 - ct * ct), hr = p.r0 * (r < 1 ? 0.6 : 0.97);
+          wx = fr.ax + st * c * hr * 0.92; wy = fr.ay + ct * hr * 1.14; wz = fr.az + st * s * hr;
+        } else if (p.k === 3) {
+          wx = fr.ax + c * p.r1; wy = fr.ay + s * p.r1; wz = (u * 2 - 1) * p.r0;
+        } else {
+          var pr = p.r0 * (r < 1 ? (r < 0.55 ? 0.16 : 0.62) : 1);
+          wx = fr.ax + c * pr; wy = fr.ay + s * pr; wz = fr.az + (u - 0.5) * 0.035;
+        }
+        if (jit) { wx += (Math.random() - 0.5) * jit; wy += (Math.random() - 0.5) * jit; wz += (Math.random() - 0.5) * jit; }
+        // camera: yaw attorno all'asse verticale, poi pitch (vista leggermente dall'alto)
+        var x1 = wx - ox, yy = wy - 0.95;
+        var cx1 = x1 * cy + wz * sy, cz1 = -x1 * sy + wz * cy;
+        var cY = yy * cp + cz1 * sp, cZ = -yy * sp + cz1 * cp;
+        X[i] = cx1; Y[i] = cY; Z[i] = cZ;
+        var sc = Dd / (Dd + cZ);
+        SX[i] = cxp + cx1 * unit * sc; SY[i] = cyc - cY * unit * sc; SS[i] = sc;
+        var bk;
+        if (wy > build) bk = 255;
+        else if (Math.abs(wy - build) < 0.07 || Math.abs(wy - scan) < 0.045) bk = 3;
+        else {
+          bk = cZ < -0.12 ? 2 : cZ < 0.14 ? 1 : 0;
+          if (p.k >= 3 && bk < 2) bk++;
+        }
+        Bk[i] = bk;
+      }
+      ctx.globalAlpha = o.alpha == null ? 1 : o.alpha;
+      // volumi (capsule traslucide): danno corpo e leggibilità alla silhouette
+      if (o.body !== false) this.volumes(ctx, cam, build, cyc);
+      // scheletro
+      if (o.lines !== false) {
+        ctx.strokeStyle = 'rgba(147,197,253,0.42)'; ctx.lineWidth = 1; ctx.beginPath();
+        var self = this;
+        BONES.forEach(function (bn) {
+          var a1 = J(P, bn[0], bn[1]), b1 = J(P, bn[2], bn[3]);
+          if (Math.min(a1[1], b1[1]) > build) return;
+          var pa = self.proj(a1, cam), pb = self.proj(b1, cam);
+          ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]);
+        });
+        ctx.stroke();
+      }
+      var dsz = o.dot || 1.5, wl = o.white || 0;
+      for (var q = 0; q < 4; q++) {
+        ctx.fillStyle = wl > 0.5 && q < 3 ? COLS[q + 1] : COLS[q];
+        for (i = 0; i < n; i++) {
+          if (Bk[i] !== q) continue;
+          var z = dsz * SS[i] * (q === 3 ? 1.25 : 1);
+          ctx.fillRect(SX[i] - z * 0.5, SY[i] - z * 0.5, z, z);
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+    Figure.prototype.volumes = function (ctx, cam, build, cyc) {
+      var P = this.P, u = cam.unit, j, pt, a, b, pa, pb;
+      ctx.save();
+      if (build < 9) { ctx.beginPath(); ctx.rect(-9999, cyc - (build - 0.95) * u, 29999, 29999); ctx.clip(); }
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(0,82,255,0.2)';
+      for (j = 0; j < NP; j++) {
+        pt = PARTS[j];
+        if (pt.k > 1) continue;
+        a = J(P, pt.a, pt.s); b = J(P, pt.b, pt.s); pa = this.proj(a, cam); pb = this.proj(b, cam);
+        ctx.lineWidth = (pt.k === 1 ? 0.3 : pt.r0 + pt.r1) * u * pa[2];
+        ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
+      }
+      if (this.ex === 'bench') {
+        // panca: imbottitura (faccia superiore) + montanti a terra
+        var self = this, C = [[-0.74, 0.47, -0.15], [0.34, 0.47, -0.15], [0.34, 0.47, 0.15], [-0.74, 0.47, 0.15]].map(function (q) { return self.proj(q, cam); });
+        ctx.fillStyle = 'rgba(37,99,235,0.18)'; ctx.strokeStyle = 'rgba(96,165,250,0.55)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(C[0][0], C[0][1]); for (j = 1; j < 4; j++) ctx.lineTo(C[j][0], C[j][1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(96,165,250,0.4)'; ctx.lineWidth = Math.max(1.5, 0.035 * u * C[0][2]); ctx.beginPath();
+        [-0.6, 0.22].forEach(function (x) {
+          var t1 = self.proj([x, 0.47, 0], cam), t2 = self.proj([x, 0, 0], cam), f1 = self.proj([x, 0, -0.2], cam), f2 = self.proj([x, 0, 0.2], cam);
+          ctx.moveTo(t1[0], t1[1]); ctx.lineTo(t2[0], t2[1]); ctx.moveTo(f1[0], f1[1]); ctx.lineTo(f2[0], f2[1]);
+        });
+        ctx.stroke();
+      }
+      var hc = this.proj(P.headC, cam);
+      ctx.fillStyle = 'rgba(0,82,255,0.24)';
+      ctx.beginPath(); ctx.ellipse(hc[0], hc[1], BD.head * u * hc[2] * 0.95, BD.head * u * hc[2] * 1.15, 0, 0, TAU); ctx.fill();
+      // bilanciere: barra + dischi (ellissi orientate con la camera)
+      var bar = P.bar, cyw = Math.abs(Math.cos(cam.yaw)), b0 = this.proj([bar[0], bar[1], -0.62], cam), b1 = this.proj([bar[0], bar[1], 0.62], cam);
+      ctx.strokeStyle = 'rgba(147,197,253,0.55)'; ctx.lineWidth = Math.max(1.5, 0.028 * u * b0[2]);
+      ctx.beginPath(); ctx.moveTo(b0[0], b0[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke();
+      ctx.fillStyle = 'rgba(37,99,235,0.16)'; ctx.strokeStyle = 'rgba(96,165,250,0.5)'; ctx.lineWidth = 1;
+      for (j = 0; j < NP; j++) {
+        pt = PARTS[j];
+        if (pt.k !== 4) continue;
+        pa = this.proj([bar[0], bar[1], pt.s], cam);
+        ctx.beginPath(); ctx.ellipse(pa[0], pa[1], Math.max(1, pt.r0 * u * pa[2] * cyw), pt.r0 * u * pa[2], 0, 0, TAU); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    };
+    Figure.prototype.proj = function (w, cam) {
+      var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      var x1 = w[0] - (CENTER[this.ex] || 0), yy = w[1] - 0.95, wz = w[2];
+      var cx1 = x1 * cy + wz * sy, cz1 = -x1 * sy + wz * cy;
+      var cY = yy * cp + cz1 * sp, cZ = -yy * sp + cz1 * cp, sc = cam.D / (cam.D + cZ);
+      return [cam.cx + cx1 * cam.unit * sc, cam.gy - 0.95 * cam.unit - cY * cam.unit * sc, sc];
+    };
+
+    // Base del proiettore: anelli a terra + cono di luce + pulviscolo che sale
+    var glowSprite = null;
+    function sprite() {
+      if (glowSprite) return glowSprite;
+      var c = document.createElement('canvas'); c.width = c.height = 128;
+      var g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      gr.addColorStop(0, 'rgba(96,165,250,0.9)'); gr.addColorStop(0.35, 'rgba(37,99,235,0.35)'); gr.addColorStop(1, 'rgba(0,82,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+      return (glowSprite = c);
+    }
+    function base(ctx, cam, a, time, motes) {
+      if (a <= 0) return;
+      var u = cam.unit, rx = 0.66 * u, ry = rx * Math.max(0.12, Math.sin(cam.pitch + 0.06)), gy = cam.gy;
+      ctx.globalAlpha = a;
+      // cono di luce verso l'alto
+      var top = gy - 2.05 * u, gr = ctx.createLinearGradient(0, gy, 0, top);
+      gr.addColorStop(0, 'rgba(0,82,255,0.16)'); gr.addColorStop(1, 'rgba(0,82,255,0)');
+      ctx.fillStyle = gr; ctx.beginPath();
+      ctx.moveTo(cam.cx - rx, gy); ctx.lineTo(cam.cx - rx * 0.55, top); ctx.lineTo(cam.cx + rx * 0.55, top); ctx.lineTo(cam.cx + rx, gy); ctx.closePath(); ctx.fill();
+      ctx.drawImage(sprite(), cam.cx - rx * 1.5, gy - ry * 1.9, rx * 3, ry * 3.8);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(96,165,250,0.55)'; ctx.beginPath(); ctx.ellipse(cam.cx, gy, rx, ry, 0, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = 'rgba(96,165,250,0.22)'; ctx.beginPath(); ctx.ellipse(cam.cx, gy, rx * 1.35, ry * 1.35, 0, 0, TAU); ctx.stroke();
+      // tacche rotanti sull'anello esterno
+      ctx.strokeStyle = 'rgba(147,197,253,0.6)'; ctx.lineWidth = 1.5; ctx.beginPath();
+      for (var k = 0; k < 3; k++) {
+        var st = time * 0.6 + k * TAU / 3;
+        ctx.moveTo(cam.cx + Math.cos(st) * rx * 1.35, gy + Math.sin(st) * ry * 1.35);
+        ctx.ellipse(cam.cx, gy, rx * 1.35, ry * 1.35, 0, st, st + 0.5);
+      }
+      ctx.stroke();
+      if (motes) {
+        ctx.fillStyle = 'rgba(147,197,253,0.8)';
+        for (var m = 0; m < motes.length; m++) {
+          var mo = motes[m], yv = ((time * mo.v + mo.o) % 1);
+          var mx = cam.cx + mo.x * rx * (1 - yv * 0.4), my = gy - yv * 2.0 * u + mo.z * ry;
+          ctx.globalAlpha = a * (1 - yv) * 0.8;
+          ctx.fillRect(mx, my, 1.4, 1.4);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    function makeMotes(k) {
+      var m = []; for (var i = 0; i < k; i++) m.push({ x: Math.random() * 2 - 1, z: Math.random() * 2 - 1, v: 0.12 + Math.random() * 0.2, o: Math.random() });
+      return m;
+    }
+    function exFromText(s) {
+      s = (s || '').toLowerCase();
+      if (/panca|bench/.test(s)) return 'bench';
+      if (/stacc|dead|rdl|sumo/.test(s)) return 'deadlift';
+      if (/lento|military|press|spint|overhead|ohp|shoulder/.test(s)) return 'press';
+      return 'squat';
+    }
+    return { Figure: Figure, base: base, sprite: sprite, makeMotes: makeMotes, exFromText: exFromText, repDepth: repDepth };
+  })();
+
+  // Palco per gli ologrammi nelle sezioni: un rAF condiviso, attivo solo quando sono visibili
+  var holoStages = [], holoRun = false, holoLast = 0;
+  function holoLoop(now) {
+    var dt = Math.min(0.05, (now - holoLast) / 1000 || 0.016); holoLast = now;
+    var any = false;
+    for (var i = 0; i < holoStages.length; i++) { var h = holoStages[i]; if (h.active) { any = true; h.frame(dt); } }
+    if (any) requestAnimationFrame(holoLoop); else holoRun = false;
+  }
+  function holoKick() { if (!holoRun && !REDUCED) { holoRun = true; holoLast = performance.now(); requestAnimationFrame(holoLoop); } }
+  function HoloStage(canvas, figs, opts) {
+    this.cv = canvas; this.ctx = canvas.getContext('2d'); this.figs = figs; this.o = opts || {};
+    this.time = Math.random() * 10; this.active = false; this.w = 0; this.h = 0;
+    this.motes = figs.map(function () { return Holo.makeMotes(FINE ? 16 : 10); });
+    var self = this;
+    this.resize();
+    var lw = window.innerWidth;
+    window.addEventListener('resize', function () { clearTimeout(self._t); self._t = setTimeout(function () { if (window.innerWidth !== lw || !self.w) { lw = window.innerWidth; self.resize(); } }, 150); });
+    window.addEventListener('load', function () { self.resize(); });
+    holoStages.push(this);
+    onView(canvas, function (v) { self.active = v; if (v) { if (REDUCED) self.frame(0); else holoKick(); } }, { rootMargin: '60px 0px' });
+  }
+  HoloStage.prototype.resize = function () {
+    var r = this.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    this.w = r.width; this.h = r.height; this.dpr = dpr;
+    this.cv.width = Math.max(1, Math.round(r.width * dpr)); this.cv.height = Math.max(1, Math.round(r.height * dpr));
+    if (REDUCED) this.frame(0);
+  };
+  HoloStage.prototype.frame = function (dt) {
+    var ctx = this.ctx, w = this.w, h = this.h, o = this.o;
+    if (!w || !h) return;
+    this.time += dt;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    var unit = Math.min(h * (o.hFrac || 0.8) / 2.15, (w / this.figs.length) * 0.9 / 1.5);
+    for (var i = 0; i < this.figs.length; i++) {
+      var f = this.figs[i], ph = f.phaseOff || 0;
+      if (REDUCED) f.pose(0.55); else f.step(dt, f.speed);
+      if (f.fade < 1) f.fade = Math.min(1, (f.fade || 0) + dt * 1.6);
+      var cam = { cx: w * (i + 0.5) / this.figs.length, gy: h * (o.ground || 0.9), unit: unit,
+        yaw: (f.yawBase || 0.7) + Math.sin(this.time * 0.32 + ph * 2) * 0.24, pitch: 0.14, D: 6 };
+      Holo.base(ctx, cam, 0.9, this.time + ph, this.motes[i]);
+      var flick = Math.random() < 0.015 ? 0.7 : 1;
+      var scan = ((this.time * 0.42 + ph) % 1.5) * 1.7 - 0.2;
+      f.render(ctx, cam, { alpha: flick * (f.fade == null ? 1 : f.fade), build: f.fade < 1 ? f.fade * 2.6 - 0.2 : null, scan: scan, dot: o.dot || 1.5 });
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  };
+
+  /* ================================================================
+     4c. INTRO · l'atleta ologramma fa squat, si carica, esplode → Home
+     ================================================================ */
+  function introSequence() {
+    var root = document.documentElement, intro = $('#intro'), cv = $('#intro-canvas');
+    clearTimeout(window.__leverIntroT);
+    if (!INTRO_ACTIVE || !intro || !cv || !cv.getContext) { root.classList.remove('intro-active'); INTRO_ACTIVE = false; return; }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    var ctx = cv.getContext('2d'), word = $('#intro-word'), fill = word ? word.querySelector('.iw-f') : null;
+    var W = 0, H = 0, dpr = 1;
+    var small = Math.min(window.innerWidth, window.innerHeight) < 700;
+    var fig = new Holo.Figure('squat', small ? 760 : 1500);
+    var motes = Holo.makeMotes(small ? 26 : 40);
+    var T = 0, last = 0, started = false, explodeAt = 3.35, exploded = false, ended = false, wordShown = false;
+    var ex = null, exT = 0, cam = null, released = false;
+    function size() {
+      W = window.innerWidth; H = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    }
+    size();
+    window.addEventListener('resize', size);
+    function camera() {
+      var figH = Math.min(H * 0.6, W * 1.15, 640);
+      return { cx: W / 2, gy: H * 0.83, unit: figH / 1.95, yaw: lerp(0.42, 0.9, easeOut(clamp(T / explodeAt, 0, 1))), pitch: 0.12, D: 6 };
+    }
+    function release() {
+      if (released) return; released = true;
+      root.classList.add('intro-released');
+      intro.classList.add('exploded');
+      INTRO_ACTIVE = false; kick(); requestScroll();
+    }
+    function finish() {
+      if (ended) return; ended = true;
+      release();
+      root.classList.remove('intro-active');
+      window.removeEventListener('resize', size);
+      ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (t) { window.removeEventListener(t, skip, true); });
+    }
+    function boom() {
+      exploded = true; exT = 0;
+      var n = fig.n, k = n + (small ? 140 : 220);
+      ex = { x: new Float32Array(k), y: new Float32Array(k), z: new Float32Array(k), vx: new Float32Array(k), vy: new Float32Array(k), vz: new Float32Array(k), c: new Uint8Array(k), n: k };
+      for (var i = 0; i < k; i++) {
+        var x, y, z;
+        if (i < n) { x = fig.X[i]; y = fig.Y[i]; z = fig.Z[i]; ex.c[i] = fig.b[i] === 255 ? 1 : Math.min(3, fig.b[i] + 1); }
+        else { x = (Math.random() - 0.5) * 0.3; y = (Math.random() - 0.5) * 0.6; z = (Math.random() - 0.5) * 0.3; ex.c[i] = 4; }
+        var dx = x + (Math.random() - 0.5) * 0.25, dy = y + 0.1 + (Math.random() - 0.5) * 0.25, dz = z - 0.15 + (Math.random() - 0.5) * 0.25;
+        var l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1, sp = (2.4 + Math.random() * 4.6) * (i < n ? 1 : 1.35);
+        ex.x[i] = x; ex.y[i] = y; ex.z[i] = z;
+        ex.vx[i] = dx / l * sp; ex.vy[i] = dy / l * sp; ex.vz[i] = dz / l * sp - Math.random() * 2.2;
+      }
+      if (word) word.classList.add('boom');
+      setTimeout(release, 140);
+    }
+    function skip(e) {
+      if (exploded || ended) return;
+      if (e && e.type === 'keydown' && e.key === 'Tab') return;
+      explodeAt = Math.min(explodeAt, T + 0.22);
+    }
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, skip, { capture: true, passive: true }); });
+    intro.addEventListener('touchmove', function (e) { if (!released) e.preventDefault(); }, { passive: false });
+
+    var COL = ['rgba(37,99,235,1)', 'rgba(59,130,246,1)', 'rgba(130,178,255,1)', 'rgba(228,238,255,1)', 'rgba(255,255,255,1)'];
+    function frame(now) {
+      if (ended) return;
+      if (!started) { started = true; last = now; }
+      var dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      if (!exploded) {
+        cam = camera();
+        // squat: 2 ripetizioni dopo la "costruzione" dal basso, poi la carica
+        var repT = T - 1.0, chargeT = T - (explodeAt - 0.32);
+        var c = repT / 1.02, d = repT > 0 && c < 2 ? Holo.repDepth(c) : 0;
+        if (chargeT > 0) d = Math.max(d * (1 - chargeT / 0.32), 0.14 * Math.sin(clamp(chargeT / 0.32, 0, 1) * Math.PI * 0.5));
+        fig.pose(d);
+        var build = T < 0.15 ? -0.2 : lerp(-0.2, 2.45, easeOut(clamp((T - 0.15) / 0.95, 0, 1)));
+        Holo.base(ctx, cam, clamp(T / 0.45, 0, 1), T, motes);
+        var charge = clamp(chargeT / 0.32, 0, 1);
+        fig.render(ctx, cam, { alpha: 1, build: build < 2.4 ? build : null, scan: ((T * 0.55) % 1.3) * 1.9 - 0.2, jit: charge * charge * 0.06, dot: small ? 1.5 : 1.6, white: charge });
+        if (!wordShown && T > 0.55 && word) { wordShown = true; word.classList.add('show'); }
+        if (fill) fill.style.setProperty('--fill', (lerp(-12, 118, clamp((T - 1.0) / (explodeAt - 1.15), 0, 1))).toFixed(1) + '%');
+        if (charge > 0) {
+          var g = ctx.createRadialGradient(cam.cx, cam.gy - 0.95 * cam.unit, 0, cam.cx, cam.gy - 0.95 * cam.unit, cam.unit * (0.6 + charge));
+          g.addColorStop(0, 'rgba(96,165,250,' + (0.35 * charge) + ')'); g.addColorStop(1, 'rgba(0,82,255,0)');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        }
+        if (T >= explodeAt) boom();
+      } else {
+        exT += dt;
+        var life = 1.55, k = ex.n, drag = Math.exp(-1.5 * dt), unit = cam.unit, cyc = cam.gy - 0.95 * unit, D = cam.D;
+        var fa = Math.max(0, 1 - exT / life);
+        // lampo + onda d'urto
+        if (exT < 0.5) {
+          var fl = 1 - exT / 0.5, rg = ctx.createRadialGradient(cam.cx, cyc, 0, cam.cx, cyc, Math.max(W, H) * (0.25 + exT * 1.4));
+          rg.addColorStop(0, 'rgba(230,240,255,' + (0.9 * fl * fl) + ')'); rg.addColorStop(0.3, 'rgba(0,82,255,' + (0.45 * fl) + ')'); rg.addColorStop(1, 'rgba(0,82,255,0)');
+          ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+        }
+        if (exT < 0.9) {
+          var sw = easeOut(exT / 0.9), rad = sw * Math.max(W, H) * 0.75;
+          ctx.globalAlpha = 1 - sw; ctx.strokeStyle = 'rgba(147,197,253,0.9)'; ctx.lineWidth = 2.5 * (1 - sw) + 0.5;
+          ctx.beginPath(); ctx.ellipse(cam.cx, cyc, rad, rad * 0.92, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cam.cx, cam.gy, rad * 1.1, rad * 0.18, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        var spr = Holo.sprite();
+        for (var q = 0; q < 5; q++) {
+          ctx.fillStyle = COL[q];
+          for (var i = 0; i < k; i++) {
+            if (ex.c[i] !== q) continue;
+            ex.vx[i] *= drag; ex.vy[i] *= drag; ex.vz[i] *= drag; ex.vy[i] -= 0.9 * dt;
+            ex.x[i] += ex.vx[i] * dt; ex.y[i] += ex.vy[i] * dt; ex.z[i] += ex.vz[i] * dt;
+            var dz = D + ex.z[i];
+            if (dz < 0.35) continue;
+            var sc = D / dz, sx = cam.cx + ex.x[i] * unit * sc, sy = cyc - ex.y[i] * unit * sc;
+            if (q === 4) {
+              var gs = 26 * sc * fa;
+              ctx.globalAlpha = 0.5 * fa; ctx.drawImage(spr, sx - gs / 2, sy - gs / 2, gs, gs);
+            } else {
+              var z = (1.4 + q * 0.5) * sc;
+              ctx.globalAlpha = fa; ctx.fillRect(sx - z / 2, sy - z / 2, z, z);
+            }
+          }
+        }
+        ctx.globalAlpha = 1;
+        if (exT > life) { finish(); ctx.clearRect(0, 0, W, H); return; }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      requestAnimationFrame(frame);
+    }
+    window.__leverIntroT = setTimeout(finish, 12000);
+    requestAnimationFrame(frame);
   }
 
   /* ================================================================
@@ -1892,6 +2499,8 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: ve
   window.addEventListener('scroll', requestScroll, { passive: true });
   requestScroll();
 
+  safe(introSequence);
+
   /* ================================================================
      6. METODOLOGIA · ATOMO → BILANCIERE → DATI (scrollytelling)
      ================================================================ */
@@ -1947,6 +2556,31 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: ve
         else { pauseUntil = Date.now() + 9000; setStep(i); }
       });
     });
+  });
+
+  /* ================================================================
+     6b. OLOGRAMMI PALESTRA · atleta del calcolatore + trio dei fondamentali
+     ================================================================ */
+  safe(function () {
+    var cc = $('#holo-calc');
+    if (cc && cc.getContext) {
+      var inp = $('#calc-exercise');
+      var cf = new Holo.Figure(Holo.exFromText(inp && inp.value), FINE ? 560 : 420);
+      cf.speed = 0.62; cf.yawBase = 0.72; cf.fade = 1;
+      new HoloStage(cc, [cf], { hFrac: 0.8, ground: 0.92, dot: 1.4 });
+      if (inp) inp.addEventListener('input', function () {
+        if (cf.setEx(Holo.exFromText(inp.value))) { cf.fade = 0; cf.t = 0; }
+      });
+    }
+    var tc = $('#holo-trio');
+    if (tc && tc.getContext) {
+      var per = FINE ? 520 : 340;
+      var trio = ['squat', 'deadlift', 'press'].map(function (e, i) {
+        var f = new Holo.Figure(e, per); f.t = i * 0.33; f.phaseOff = i * 1.7; f.speed = 0.55; f.yawBase = 0.7; f.fade = 1;
+        return f;
+      });
+      new HoloStage(tc, trio, { hFrac: 0.82, ground: 0.9, dot: 1.45 });
+    }
   });
 
   /* ================================================================
