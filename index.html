@@ -484,8 +484,8 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
    TEAM
    ===================================================================== */
 .team-head { display: grid; gap: 24px; align-items: end; }
-.team-slot { display: none; }
-@media (min-width: 1024px) { .team-head { grid-template-columns: 1fr 0.8fr; } .team-slot { display: block; height: 440px; } }
+.team-slot, .contacts-slot { height: 320px; margin: -4px 0; }
+@media (min-width: 1024px) { .team-head { grid-template-columns: 1fr 0.8fr; } .team-slot { display: block; height: 440px; margin: 0; } }
 .team-grid { display: grid; gap: 22px; margin-top: clamp(40px, 5vw, 72px); }
 @media (min-width: 900px) { .team-grid { grid-template-columns: 1fr 1fr; } }
 .coach { overflow: hidden; display: flex; flex-direction: column; transition: transform .6s var(--ease), border-color .6s var(--ease); }
@@ -722,8 +722,7 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
    CONTATTI + FOOTER
    ===================================================================== */
 .contacts-head { display: grid; gap: 24px; align-items: end; }
-.contacts-slot { display: none; }
-@media (min-width: 1024px) { .contacts-head { grid-template-columns: 1fr 0.7fr; } .contacts-slot { display: block; height: 380px; } }
+@media (min-width: 1024px) { .contacts-head { grid-template-columns: 1fr 0.7fr; } .contacts-slot { display: block; height: 380px; margin: 0; } }
 .ccards { display: grid; gap: 14px; margin-top: clamp(36px, 5vw, 64px); }
 @media (min-width: 900px) { .ccards { grid-template-columns: repeat(3, 1fr); } }
 .ccard { display: flex; align-items: center; gap: 18px; padding: 22px; transition: transform .5s var(--ease), border-color .5s var(--ease); }
@@ -2002,6 +2001,43 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
       arm(P, sd, P.j[sd > 0 ? 'shL' : 'shR'], add(bar, [sd * 0.4, 0, 0]), norm([sd * 1, -0.55, 0.25]));
     });
   }
+  // rematore con bilanciere: busto inclinato fisso, il bilanciere sale dalle braccia tese al basso torace
+  function poseRow(P, d, t) {
+    var e = smooth(d);
+    var ankL = [0.14, 0.088, -0.012], ankR = [-0.14, 0.088, -0.012];
+    var hip = hipFrom2D(13 * D2R, 66 * D2R, ankL);
+    var th = (57 - 3 * e + Math.sin(t * 1.4) * 0.6) * D2R;
+    torsoFK(P, hip, Rx(th * 0.93), Rx(th * 0.98), Rx(th), Rx(th * 0.62), Rx(th * 0.45));
+    var toe = 12 * D2R;
+    leg(P, 1, P.j.hipL, ankL, toe); leg(P, -1, P.j.hipR, ankR, toe);
+    var Rc = P.R[B_CHE], S = P.j.shL, Lr = LUA + LGRIP - 0.012, dx = 0.265 - S[0];
+    var hang = [0, S[1] - Math.sqrt(Math.max(0, Lr * Lr - dx * dx - 0.0004)), S[2] + 0.02];
+    var top = add(P.O[B_CHE], mv(Rc, sub([0, 1.16, 0.205], J.chest)));
+    var bar = lerp3(hang, top, e);
+    bar[2] += 0.035 * Math.sin(PI * e);
+    P.bar = bar; P.R[B_BAR] = I3; P.O[B_BAR] = bar;
+    [1, -1].forEach(function (sd) {
+      arm(P, sd, P.j[sd > 0 ? 'shL' : 'shR'], add(bar, [sd * 0.265, 0, 0]), norm(mv(Rc, [sd * 0.38, 0.25, -1])));
+    });
+  }
+  // curl con bilanciere: gomiti fermi ai fianchi, avambracci che ruotano
+  function poseCurl(P, d, t) {
+    var e = smooth(d);
+    var ankL = [0.13, 0.088, -0.012], ankR = [-0.13, 0.088, -0.012];
+    var hip = hipFrom2D(1.5 * D2R, 0.6 * D2R, ankL);
+    var th = (-1 - 3.5 * e) * D2R, br = Math.sin(t * 1.5) * 0.008;
+    torsoFK(P, hip, Rx(th * 0.5), Rx(th * 0.8), Rx(th + br), Rx(th * 0.4 + 0.02), Rx(-br));
+    var toe = 12 * D2R;
+    leg(P, 1, P.j.hipL, ankL, toe); leg(P, -1, P.j.hipR, ankR, toe);
+    var Rc = P.R[B_CHE], S = P.j.shL;
+    var a = mix(13, 146, e) * D2R;
+    var elY = S[1] - LUA * 0.995, elZ = S[2] + 0.035 + 0.045 * e;
+    var bar = [0, elY - Math.cos(a) * LGRIP, elZ + Math.sin(a) * LGRIP];
+    P.bar = bar; P.R[B_BAR] = I3; P.O[B_BAR] = bar;
+    [1, -1].forEach(function (sd) {
+      arm(P, sd, P.j[sd > 0 ? 'shL' : 'shR'], add(bar, [sd * 0.2, 0, 0]), norm(mv(Rc, [sd * 0.12, -0.25, -1])));
+    });
+  }
   function poseStand(P, f, t) {
     var e = smooth(f);
     var ankL = [0.13, 0.088, -0.012], ankR = [-0.13, 0.088, -0.012];
@@ -2020,7 +2056,7 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
     P.bar = [0, -5, 0]; P.O[B_BAR] = P.bar; P.R[B_BAR] = I3;
   }
 
-  var FIT = { squat: { s: 1, dy: 0, dx: 0 }, deadlift: { s: 1, dy: 0, dx: 0 }, press: { s: 0.86, dy: 0, dx: 0 }, bench: { s: 1.06, dy: 0.06, dx: 0 }, stand: { s: 1, dy: 0, dx: 0 } };
+  var FIT = { squat: { s: 1, dy: 0, dx: 0 }, deadlift: { s: 1, dy: 0, dx: 0 }, press: { s: 0.86, dy: 0, dx: 0 }, bench: { s: 0.94, dy: -0.07, dx: 0 }, stand: { s: 1, dy: 0, dx: 0 }, row: { s: 1, dy: 0, dx: 0 }, curl: { s: 1, dy: 0, dx: 0 } };
 
   /* ------------------------------------------------------------------
      MATRICI 4x4 (column-major) PER WEBGL
@@ -2218,6 +2254,8 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
       case 'press': posePress(P, d, t); break;
       case 'bench': poseBench(P, d, t); break;
       case 'stand': poseStand(P, st.flex || 0, t); break;
+      case 'row': poseRow(P, d, t); break;
+      case 'curl': poseCurl(P, d, t); break;
       default: poseSquat(P, d, st.grip == null ? 1 : st.grip, t);
     }
   };
@@ -2281,7 +2319,7 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
       this._gl = Math.max(0, this._gl - dt);
       gl.uniform1f(L.uGlitch, this._gl > 0 && !st.calm ? 1 : 0);
       // densità adattiva: meno punti quando la figura è piccola
-      var dens = clamp(Math.pow(ppm / 380, 1.25), this.N < 30000 ? 0.62 : 0.34, 1);
+      var dens = clamp(Math.pow(ppm / 380, 1.25), this.N < 40000 ? 0.72 : 0.34, 1);
       gl.uniform1f(L.uDim, clamp(0.72 + 0.28 * (1 - dens) * 0.0 + (ppm < 250 ? 0.1 : 0), 0.6, 1.1) * (st.dim || 1));
       this.barPulse = Math.max(0, (this.barPulse || 0) - dt * 1.2);
       var barA = (st.bar == null ? 1 : st.bar), benchA = this.ex === 'bench' ? 1 : 0;
@@ -2418,23 +2456,38 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
         ctx.fillStyle = 'rgba(0,82,255,' + 0.16 * aa + ')'; ctx.fill();
       };
       var dir = this.screenDir();
-      arc(knee, hip, ank, 30, 'rgba(147,197,253,' + 0.95 * aa + ')');
-      arc(hip, sh, knee, 34, 'rgba(147,197,253,' + 0.95 * aa + ')');
-      label(pr(knee), 'Ginocchio ' + Math.round(kneeA) + '°', 'Flessione', -dir, 'rgba(255,255,255,' + aa + ')', aa);
-      label(pr(hip), 'Anca ' + Math.round(hipA) + '°', 'Flessione', dir, 'rgba(255,255,255,' + aa + ')', aa);
-      label(pr(ank), 'Caviglia ' + Math.round(ankA) + '°', 'Dorsiflessione', -dir, 'rgba(255,255,255,' + aa + ')', aa);
+      if (this.ex === 'bench' || this.ex === 'press' || this.ex === 'curl') {
+        var el = j['el' + K], gp = j['grip' + K];
+        var elA = 180 - angleAt(sh, el, gp), shA = angleAt(hip, sh, el);
+        arc(el, sh, gp, 26, 'rgba(147,197,253,' + 0.95 * aa + ')');
+        arc(sh, hip, el, 30, 'rgba(147,197,253,' + 0.95 * aa + ')');
+        label(pr(el), 'Gomito ' + Math.round(elA) + '°', 'Flessione', -dir, 'rgba(255,255,255,' + aa + ')', aa);
+        label(pr(sh), 'Spalla ' + Math.round(shA) + '°', 'Flessione', dir, 'rgba(255,255,255,' + aa + ')', aa);
+      } else {
+        arc(knee, hip, ank, 30, 'rgba(147,197,253,' + 0.95 * aa + ')');
+        arc(hip, sh, knee, 34, 'rgba(147,197,253,' + 0.95 * aa + ')');
+        label(pr(knee), 'Ginocchio ' + Math.round(kneeA) + '°', 'Flessione', -dir, 'rgba(255,255,255,' + aa + ')', aa);
+        label(pr(hip), 'Anca ' + Math.round(hipA) + '°', 'Flessione', dir, 'rgba(255,255,255,' + aa + ')', aa);
+        label(pr(ank), 'Caviglia ' + Math.round(ankA) + '°', 'Dorsiflessione', -dir, 'rgba(255,255,255,' + aa + ')', aa);
+      }
     }
     // vettori di forza e bracci di leva
     if (ov.forces > 0.004) {
       var fa = ov.forces * a, bar = P.bar, dir2 = this.screenDir();
       var B0 = pr(bar), Bd = pr([bar[0], bar[1] - 0.34, bar[2]]);
       this.arrow(Bd, B0, 'rgba(255,255,255,' + 0.95 * fa + ')', 2, true);
-      var mf = j.ankleL ? [0, 0.005, (j.ankleL[2] + j.toeL[2]) * 0.5 - 0.03] : [0, 0, 0.04];
-      var G0 = pr(mf), G1 = pr([mf[0], mf[1] + 0.3, mf[2]]);
-      this.arrow(G0, G1, 'rgba(0,82,255,' + fa + ')', 2.4);
-      line(pr([0, bar[1], bar[2]]), pr([0, 0.0, bar[2]]), 'rgba(147,197,253,' + 0.5 * fa + ')', 1, [4, 5]);
+      if (this.ex !== 'bench') {
+        var mf = j.ankleL ? [0, 0.005, (j.ankleL[2] + j.toeL[2]) * 0.5 - 0.03] : [0, 0, 0.04];
+        var G0 = pr(mf), G1 = pr([mf[0], mf[1] + 0.3, mf[2]]);
+        this.arrow(G0, G1, 'rgba(0,82,255,' + fa + ')', 2.4);
+      }
+      line(pr([0, bar[1], bar[2]]), pr([0, this.ex === 'bench' ? 0.45 : 0.0, bar[2]]), 'rgba(147,197,253,' + 0.5 * fa + ')', 1, [4, 5]);
       var K2 = this.nearSide() > 0 ? 'L' : 'R';
-      [['hip' + K2, 'Braccio di leva · Anca'], ['knee' + K2, 'Braccio di leva · Ginocchio']].forEach(function (it, k) {
+      var arms = this.ex === 'bench' ? [['sh' + K2, 'Braccio di leva · Spalla'], ['el' + K2, 'Braccio di leva · Gomito']]
+        : this.ex === 'curl' ? [['el' + K2, 'Braccio di leva · Gomito']]
+        : this.ex === 'press' ? [['sh' + K2, 'Braccio di leva · Spalla'], ['hip' + K2, 'Braccio di leva · Anca']]
+        : [['hip' + K2, 'Braccio di leva · Anca'], ['knee' + K2, 'Braccio di leva · Ginocchio']];
+      arms.forEach(function (it, k) {
         var p = j[it[0]]; if (!p) return;
         var q = [p[0], p[1], bar[2]];
         line(pr(p), pr(q), 'rgba(237,237,237,' + 0.8 * fa + ')', 1.4, [3, 4]);
@@ -2745,14 +2798,14 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
      5. OLOGRAMMA · REGIA (ancore per sezione, esercizi, overlay HUD)
      ================================================================ */
   var Holo = null;
-  var Stage = { calcEx: 'squat', calcPlates: null, calcLabel: '', calcOn: 0 };
+  var Stage = { calcFixed: null, calcPlates: null, calcLabel: '', calcOn: 0 };
   safe(function () {
     var glCv = $('#holo-gl'), hudCv = $('#holo-hud');
     var MOBILE = !DESK.matches || !FINE;
     try {
       if (!window.LeverHolo) throw new Error('engine');
       var cores = navigator.hardwareConcurrency || 4;
-      var pts = MOBILE ? (cores <= 4 ? 20000 : 26000) : 52000;
+      var pts = MOBILE ? (cores <= 4 ? 30000 : 36000) : 52000;
       Holo = new window.LeverHolo(glCv, hudCv, { mobile: MOBILE, points: pts });
     } catch (err) {
       Holo = null;
@@ -2761,19 +2814,28 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
       return;
     }
     var H = Holo, D2R = Math.PI / 180;
-    var DEF_PLATES = [20, 20];
-    H.setPlates(DEF_PLATES);
+    // carichi realistici per esercizio (dischi per lato) e angolo di vista migliore
+    var EX_PLATES = { squat: [20, 20], deadlift: [20, 20, 10], bench: [20, 10], press: [15, 5], row: [20, 5], curl: [5, 2.5], stand: [] };
+    var EX_YAW = { squat: -32, deadlift: -52, bench: -58, press: -28, row: -54, curl: -36, stand: -18 };
+    // Metodologia: un esercizio diverso per ogni pilastro · Calcolatore: rotazione finché non scegli l'esercizio
+    var SYS_EX = ['deadlift', 'bench', 'press'];
+    var CALC_CYCLE = ['bench', 'deadlift', 'press', 'squat'];
+    var cycIdx = 0, cycT = 0, shownEx = 'squat';
+    H.setPlates(EX_PLATES.squat);
     H.setExercise('squat', true);
+    function kgOf(pl) { var k = 20; pl.forEach(function (w) { k += 2 * w; }); return Math.round(k * 2) / 2; }
+    function platesFor(ex) { return curKey === 'calc' && Stage.calcPlates ? Stage.calcPlates : (EX_PLATES[ex] || EX_PLATES.squat); }
 
     // configurazione per ancora
     var CFG = {
-      home: { ex: 'squat', yaw: -34, myaw: -56, plat: 1 },
-      system: { ex: 'squat', yaw: -56, myaw: -54, plat: 1 },
-      calc: { ex: 'squat', yaw: -30, myaw: -28, plat: 1 },
-      team: { ex: 'deadlift', yaw: -58, myaw: -58, plat: 1 },
-      results: { ex: 'stand', yaw: -18, myaw: -12, plat: 1 },
-      contacts: { ex: 'press', yaw: -22, myaw: -22, plat: 1 }
+      home: { ex: 'squat', yaw: -34, myaw: -56 },
+      system: { ex: 'deadlift' },
+      calc: { ex: 'bench' },
+      team: { ex: 'row' },
+      results: { ex: 'stand', yaw: -18, myaw: -12 },
+      contacts: { ex: 'curl' }
     };
+    function yawOf(key, ex) { var c = CFG[key]; return (c.yaw != null ? (MOBILE ? c.myaw : c.yaw) : EX_YAW[ex] || -30) * D2R; }
     var slots = $$('[data-holo]');
     var homeSlot = $('.hero-slot');
     var cur = null, want = null, ext = 0, extT = 1, curKey = '';
@@ -2793,14 +2855,18 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
       var vis = Math.min(r.bottom, VH) - Math.max(r.top, 0);
       return vis <= 0 ? 0 : vis / Math.min(r.height, VH);
     }
-    function exFor(key) { return key === 'calc' ? Stage.calcEx : CFG[key].ex; }
+    function exFor(key) {
+      if (key === 'system') return SYS_EX[Sys.step] || 'deadlift';
+      if (key === 'calc') return Stage.calcFixed || CALC_CYCLE[cycIdx];
+      return CFG[key].ex;
+    }
     function enter(el) {
       cur = el; curKey = el ? el.getAttribute('data-holo') : '';
       if (!el) return;
-      H.setExercise(exFor(curKey), true);
-      H.setPlates(curKey === 'calc' && Stage.calcPlates ? Stage.calcPlates : DEF_PLATES);
-      var c = CFG[curKey];
-      yawS = (MOBILE ? c.myaw : c.yaw) * D2R;
+      var ex = exFor(curKey);
+      H.setExercise(ex, true); shownEx = ex; cycT = 0;
+      H.setPlates(platesFor(ex));
+      yawS = yawOf(curKey, ex);
       H.trail = [];
       // overlay ripartono da zero (si accendono con la materializzazione)
       Object.keys(ov).forEach(function (k) { ov[k] = 0; });
@@ -2808,8 +2874,8 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
     }
     Stage.refreshCalc = function () {
       if (curKey !== 'calc') return;
-      H.setExercise(Stage.calcEx);
-      H.setPlates(Stage.calcPlates || DEF_PLATES);
+      if (H.ex === exFor('calc') && !H.pendingEx) H.setPlates(platesFor(H.ex));
+      if (Stage.calcFixed) cycT = 0;
     };
 
     function introRect(p, home) {
@@ -2869,9 +2935,16 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
         return;
       }
       wasVisible = true;
-      var c = CFG[curKey];
+      // esercizio desiderato per l'ancora (cambio = dissolvenza + riassemblaggio)
+      if (curKey === 'calc' && !Stage.calcFixed && !REDUCED) {
+        cycT += dt;
+        if (cycT > 7.5) { cycT = 0; cycIdx = (cycIdx + 1) % CALC_CYCLE.length; }
+      }
+      var wantEx = exFor(curKey);
+      if (wantEx !== H.ex || H.pendingEx) H.setExercise(wantEx);
+      if (H.ex !== shownEx) { shownEx = H.ex; H.setPlates(platesFor(H.ex)); }
       var rect = { cx: r.cx, cy: r.cy, h: r.h };
-      var yawT = (MOBILE ? c.myaw : c.yaw) * D2R;
+      var yawT = yawOf(curKey, H.ex);
       var tgt = { platform: 1, skeleton: 0, angles: 0, forces: 0, barpath: 0, rings: 0, load: 0 };
       var grip = 1, bar = 1, flex = 0, morph = 0, dim = 1, psc = 1;
       var speed = REDUCED ? 0 : 1;
@@ -2912,7 +2985,10 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
         yawT += REDUCED ? 0 : Math.sin(H.time * 0.45) * 0.38;
       } else if (curKey === 'contacts') {
         dim = 0.95;
+        tgt.skeleton = 0.3;
       }
+      // su smartphone meno particelle a schermo: piccola compensazione di luminosità
+      if (MOBILE && curKey !== 'home') dim *= 1.16;
       if (REDUCED) phase = 0.3;
       var dT = window.LeverHolo.rep(phase);
       var kk = 1 - Math.exp(-dt * (inIntro ? 14 : 8));
@@ -2926,7 +3002,7 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
 
       H.frame(REDUCED && ext >= 0.999 && H.asm >= 0.999 ? 0.0001 : dt, {
         d: dS, grip: gripS, bar: barS, flex: flexS, morph: morphS, yaw: yawS,
-        rect: rect, opacity: 1, overlays: ov, loadLabel: curKey === 'calc' && Stage.calcOn ? Stage.calcLabel : '100 kg', dim: dim, pointScale: psc,
+        rect: rect, opacity: 1, overlays: ov, loadLabel: curKey === 'calc' && Stage.calcOn ? Stage.calcLabel : kgOf(H.plates || []) + ' kg', dim: dim, pointScale: psc,
         asm: ext, calm: REDUCED
       });
       schedule();
@@ -3010,10 +3086,13 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
 
     function exerciseFromText(t) {
       t = (t || '').toLowerCase();
+      if (/rematore|row|pendlay|yates/.test(t)) return 'row';
+      if (/curl|bicip/.test(t)) return 'curl';
       if (/panca|bench|distension|chest/.test(t)) return 'bench';
       if (/stacc|dead|rdl|sumo/.test(t)) return 'deadlift';
       if (/military|lento|press|ohp|spalle|overhead|shoulder/.test(t)) return 'press';
-      return 'squat';
+      if (/squat|accosciat|front|box/.test(t)) return 'squat';
+      return null;
     }
 
     function renderBarbell(totalKg) {
@@ -3112,7 +3191,7 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
       titleEl.textContent = ex ? 'PROIEZIONE - ' + ex.toUpperCase() : 'PROIEZIONE 1RM';
       current1RM = weight * (36 / (37 - reps));
       showValue(resEl, Math.round(current1RM));
-      Stage.calcEx = exerciseFromText(ex);
+      Stage.calcFixed = exerciseFromText(ex);
 
       if (loadMatrix) {
         loadMatrix.classList.remove('hidden');
@@ -3137,7 +3216,7 @@ textarea.input { min-height: 128px; padding: 16px 18px; resize: vertical; line-h
     });
     var exIn = $('#calc-exercise');
     if (exIn) exIn.addEventListener('input', function () {
-      Stage.calcEx = exerciseFromText(exIn.value);
+      Stage.calcFixed = exerciseFromText(exIn.value);
       if (Stage.refreshCalc) Stage.refreshCalc();
     });
     pctBtns.forEach(function (b) {
