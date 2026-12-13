@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Candidatura ricevuta | LEVER LAB Coaching</title>
+<meta name="description" content="Grazie per la tua candidatura a LEVER LAB Coaching. Ti contatteremo con le informazioni sul tuo percorso.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" type="image/png" href="logo.png">
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- SMART IMAGE FALLBACK (locale + GitHub Pages, nomi file case-sensitive) -->
+<script>
+  window.leverImgFallback = function(img) {
+    if (!img) return;
+    var list = (img.getAttribute('data-fallbacks') || '').split('|').filter(Boolean);
+    var idx = parseInt(img.getAttribute('data-fb-idx') || '0', 10);
+    if (idx < list.length) {
+      img.setAttribute('data-fb-idx', String(idx + 1));
+      img.src = list[idx];
+    } else {
+      img.onerror = null;
+      if (img.getAttribute('data-is-logo') === 'true') {
+        img.setAttribute('data-fb-svg', 'true');
+        img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpath d='M34 18 L60 56 L86 18 L75 18 L60 40 L45 18 Z' fill='%230052FF'/%3E%3Cpath d='M48 18 L60 35 L72 18' fill='none' stroke='%2360a5fa' stroke-width='3'/%3E%3Ctext x='60' y='84' text-anchor='middle' fill='%23EDEDED' font-family='Inter,Arial,sans-serif' font-weight='900' font-size='22' letter-spacing='3'%3ELever%3C/text%3E%3C/svg%3E";
+      } else {
+        img.classList.add('is-missing');
+      }
+    }
+  };
+</script>
+
+<style>
+/* =====================================================================
+   LEVER LAB · DESIGN SYSTEM (stesso di index.html)
+   ===================================================================== */
+:root {
+  --asphalt: #07080d;
+  --surface: #0e1017;
+  --offwhite: #EDEDED;
+  --cobalt: #0052FF;
+  --cobalt-2: #2563eb;
+  --cobalt-3: #60a5fa;
+  --sky: #93c5fd;
+  --font-sans: 'Inter', sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+  --muted: rgba(237,237,237,0.64);
+  --dim: rgba(237,237,237,0.42);
+  --faint: rgba(237,237,237,0.26);
+  --line: rgba(255,255,255,0.08);
+  --line-2: rgba(255,255,255,0.14);
+  --nav-h: 64px;
+  --pad: clamp(20px, 5vw, 64px);
+  --maxw: 1280px;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; background: var(--asphalt); }
+body {
+  margin: 0; min-height: 100vh; background: var(--asphalt); color: var(--offwhite);
+  font-family: var(--font-sans); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+  overflow-x: clip; -webkit-tap-highlight-color: transparent;
+  display: flex; flex-direction: column;
+}
+@supports not (overflow: clip) { body { overflow-x: hidden; } }
+.ambient {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 65% 55% at 50% 42%, rgba(0,82,255,0.16), transparent 65%),
+              radial-gradient(ellipse 55% 50% at 20% 82%, rgba(56,97,255,0.09), transparent 70%), var(--asphalt);
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+::selection { background: rgba(0,82,255,0.55); color: #fff; }
+:focus-visible { outline: 2px solid var(--cobalt-3); outline-offset: 3px; border-radius: 8px; }
+.container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--pad); }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted);
+}
+.eyebrow::before {
+  content: ""; width: 26px; height: 10px; flex: none;
+  background:
+    linear-gradient(var(--cobalt), var(--cobalt)) 0 50% / 100% 1.5px no-repeat,
+    linear-gradient(var(--cobalt), var(--cobalt)) 4px 50% / 3px 10px no-repeat,
+    linear-gradient(var(--cobalt), var(--cobalt)) calc(100% - 4px) 50% / 3px 10px no-repeat,
+    linear-gradient(var(--cobalt-3), var(--cobalt-3)) 8px 50% / 2px 6px no-repeat,
+    linear-gradient(var(--cobalt-3), var(--cobalt-3)) calc(100% - 8px) 50% / 2px 6px no-repeat;
+}
+.serif { font-family: var(--font-editorial); font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-size: 1.06em; }
+.lead { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.65; color: var(--muted); margin: 0; }
+
+.liquid-glass {
+  background: linear-gradient(135deg, rgba(255,255,255,0.085) 0%, rgba(18,22,34,0.56) 42%, rgba(10,12,20,0.72) 100%);
+  backdrop-filter: blur(22px) saturate(165%); -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255,255,255,0.13); border-radius: 24px;
+  box-shadow: 0 18px 44px -14px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.24), inset 0 -1px 0 rgba(0,82,255,0.14);
+}
+@media (hover: none) { .liquid-glass, .btn-glass { backdrop-filter: none; -webkit-backdrop-filter: none; } }
+
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px; font-size: 12px; line-height: 1.2; text-align: center;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+  -webkit-user-select: none; user-select: none; white-space: nowrap;
+}
+.btn:active { transform: scale(.975); }
+.btn-cobalt {
+  background: linear-gradient(180deg, #1a66ff 0%, #0052FF 100%); color: #EDEDED; border-radius: 9999px;
+  border: 1px solid rgba(147,197,253,0.38); font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em;
+  box-shadow: 0 10px 28px -8px rgba(0,82,255,0.72), inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.btn-glass {
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(14,17,26,0.55)); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  color: #EDEDED; border: 1px solid rgba(255,255,255,0.18); border-radius: 9999px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+}
+@media (hover: hover) {
+  .btn-cobalt:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -8px rgba(0,82,255,0.85), inset 0 1px 0 rgba(255,255,255,0.4); }
+  .btn-glass:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.34); }
+}
+
+/* ---------- Navbar (solo logo: un'unica barra, zero clutter) ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: calc(var(--nav-h) + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+}
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(14,16,23,0.78), rgba(7,8,13,0.62));
+  backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,0.07);
+}
+.nav-inner { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.logo-mark { position: relative; width: 31px; height: 28px; overflow: hidden; flex: none; }
+.logo-mark img { position: absolute; max-width: none; width: 168px; height: auto; left: -71px; top: -20px; }
+.logo-mark img[data-fb-svg] { width: 72px; left: -20px; top: -11px; }
+.brand-word { font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: 0.26em; padding-top: 1px; }
+
+/* ---------- Pagina di ringraziamento ---------- */
+.thanks { flex: 1; padding-top: calc(var(--nav-h) + env(safe-area-inset-top)); }
+.thanks-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 8px; min-height: calc(100svh - var(--nav-h)); padding-block: clamp(12px, 4vw, 56px) clamp(48px, 7vw, 96px); }
+.visual { position: relative; height: clamp(260px, 42svh, 360px); max-width: 100%; }
+.visual canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.visual-word {
+  position: absolute; left: 0; right: 0; top: 40%; transform: translateY(-50%); text-align: center; pointer-events: none;
+  font-weight: 900; letter-spacing: -0.06em; line-height: .8; white-space: nowrap; font-size: clamp(84px, 24vw, 230px);
+  color: transparent; -webkit-text-stroke: 1.2px rgba(237,237,237,0.09);
+}
+.check {
+  position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%); z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(180deg, #1a66ff, #0052FF); border: 1px solid rgba(147,197,253,0.45);
+  box-shadow: 0 0 0 8px rgba(0,82,255,0.14), 0 12px 30px -6px rgba(0,82,255,0.8);
+}
+.check svg { width: 20px; height: 20px; color: #fff; }
+.check path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .7s var(--ease) .9s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.t-title { margin: 18px 0 0; font-weight: 800; font-size: clamp(44px, 7vw, 100px); line-height: .96; letter-spacing: -0.045em; text-wrap: balance; }
+.thanks-copy .lead { margin-top: 22px; max-width: 560px; }
+.next { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); }
+.next li { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-content: start; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.next-n { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--cobalt-3); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.next-t { display: block; font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+.next-d { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.55; color: var(--dim); }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.note { margin: 18px 0 0; font-size: 13px; color: var(--dim); }
+
+.follow { padding-block: clamp(24px, 5vw, 72px) clamp(72px, 9vw, 120px); }
+.follow-title { margin: 16px 0 0; font-weight: 800; font-size: clamp(34px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.04em; }
+.contacts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 34px; }
+.ccard { position: relative; display: flex; flex-direction: column; gap: 26px; padding: 24px; border-radius: 24px; transition: border-color .4s var(--ease), transform .4s var(--ease); min-width: 0; min-height: 44px; }
+.ccard-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(0,82,255,.14); border: 1px solid rgba(0,82,255,.4); color: var(--cobalt-3); }
+.ccard-ic svg { width: 22px; height: 22px; }
+.ccard-arrow { position: absolute; top: 24px; right: 24px; width: 20px; height: 20px; color: var(--dim); transition: transform .4s var(--ease), color .3s; }
+.ccard-lbl { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+.ccard-val { display: block; margin-top: 6px; font-size: clamp(17px, 1.6vw, 21px); font-weight: 600; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+@media (hover: hover) {
+  .ccard:hover { border-color: rgba(0,82,255,.6); transform: translateY(-3px); }
+  .ccard:hover .ccard-arrow { transform: translate(3px, -3px); color: var(--offwhite); }
+}
+
+.footer { border-top: 1px solid var(--line); padding: 22px 0 calc(22px + env(safe-area-inset-bottom)); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 12px; color: var(--dim); }
+
+/* Ingresso morbido */
+.js .rise { opacity: 0; transform: translate3d(0, 24px, 0); animation: rise 1.1s var(--ease) forwards; animation-delay: var(--d, 0s); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+@media (min-width: 720px) {
+  .contacts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .next { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 22px; }
+  .next li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (min-width: 1024px) {
+  .thanks-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); }
+  .visual { height: min(72svh, 640px); order: 0; }
+  .visual-word { font-size: clamp(100px, 10vw, 150px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="index.html#hero-section" class="brand" aria-label="LEVER LAB Coaching · Homepage">
+      <span class="logo-mark">
+        <img src="logo.png" alt="LEVER LAB Coaching" width="600" height="313" decoding="async" fetchpriority="high"
+             data-is-logo="true"
+             data-fallbacks="./logo.png|Logo.png|LOGO.PNG|https://leverlabcoaching-sys.github.io/lever-landing-page/logo.png|https://leverlabcoaching-sys.github.io/logo.png"
+             onerror="leverImgFallback(this)">
+      </span>
+      <span class="brand-word">LEVER</span>
+    </a>
+  </div>
+</header>
+
+<main class="thanks">
+  <section class="container thanks-grid">
+    <div class="visual rise" aria-hidden="true">
+      <div class="visual-word">LEVER</div>
+      <canvas id="holo-thanks"></canvas>
+      <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    </div>
+
+    <div class="thanks-copy">
+      <span class="eyebrow rise" style="--d:.1s">CANDIDATURA INVIATA</span>
+      <h1 class="t-title rise" style="--d:.18s">Candidatura <span class="serif">ricevuta.</span></h1>
+      <p class="lead rise" style="--d:.28s">Grazie per aver scelto LEVER LAB. Abbiamo ricevuto i tuoi dati: ti contatteremo via email con le informazioni sui prezzi e sui prossimi passi del tuo percorso.</p>
+
+      <ol class="next rise" style="--d:.38s">
+        <li><span class="next-n">01</span><span><span class="next-t">Analisi</span><span class="next-d">Leggiamo la tua candidatura e il tuo obiettivo.</span></span></li>
+        <li><span class="next-n">02</span><span><span class="next-t">Contatto</span><span class="next-d">Ti scriviamo con prezzi e dettagli del percorso più adatto.</span></span></li>
+        <li><span class="next-n">03</span><span><span class="next-t">Si parte</span><span class="next-d">Costruiamo insieme il tuo programma su misura.</span></span></li>
+      </ol>
+
+      <div class="ctas rise" style="--d:.48s">
+        <a href="index.html#hero-section" class="btn btn-cobalt">Torna alla Home</a>
+        <a href="index.html#calculator" class="btn btn-glass">Calcola il tuo 1RM →</a>
+      </div>
+      <p class="note rise" style="--d:.56s">Non trovi la nostra email? Controlla anche la cartella spam o promozioni.</p>
+    </div>
+  </section>
+
+  <section class="container follow">
+    <span class="eyebrow">NEL FRATTEMPO</span>
+    <h2 class="follow-title">Seguici <span class="serif">da vicino.</span></h2>
+    <div class="contacts-grid">
+      <a href="mailto:lever.lab.coaching@gmail.com" class="ccard liquid-glass">
+        <span class="ccard-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/></svg></span>
+        <svg class="ccard-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <span><span class="ccard-lbl">Email Ufficiale</span><span class="ccard-val">lever.lab.coaching@gmail.com</span></span>
+      </a>
+      <a href="https://instagram.com/leo.cucchi" target="_blank" rel="noopener noreferrer" class="ccard liquid-glass">
+        <span class="ccard-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+        <svg class="ccard-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <span><span class="ccard-lbl">Leonardo Cucchi</span><span class="ccard-val">@leo.cucchi</span></span>
+      </a>
+      <a href="https://instagram.com/elia_berga_" target="_blank" rel="noopener noreferrer" class="ccard liquid-glass">
+        <span class="ccard-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+        <svg class="ccard-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <span><span class="ccard-lbl">Elia</span><span class="ccard-val">@elia_berga_</span></span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-bottom">
+    <span>© 2026 Lever Lab Coaching System. Tutti i diritti riservati.</span>
+    <span>Science-Based Online Coaching</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var HAS_IO = 'IntersectionObserver' in window;
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  function onView(el, cb, opts) {
+    if (!el) return;
+    if (!HAS_IO) { cb(true); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { cb(e.isIntersecting, e); }); }, opts || {});
+    io.observe(el);
+    return io;
+  }
+
+  /* ================================================================
+     4b. ATLETA OLOGRAMMA · corpo di particelle + cinematica (IK a due ossa)
+         Esercizi: squat, stacco, lento avanti, panca piana
+     ================================================================ */
+  var Holo = (function () {
+    var BD = { shin: 0.45, thigh: 0.46, torso: 0.5, neck: 0.09, head: 0.105, ua: 0.3, fa: 0.29 };
+    var TAU = Math.PI * 2;
+    function V(x, y, z) { return [x, y, z || 0]; }
+    function add(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+    function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+    function mul(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
+    function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function len(a) { return Math.sqrt(dot(a, a)); }
+    function nrm(a) { var l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+    function crs(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+    function sm(t) { return t * t * (3 - 2 * t); }
+    // IK a due ossa: da A verso C con lunghezze L1/L2, il gomito/ginocchio va verso "pole"
+    function ik(A, C, L1, L2, pole) {
+      var d = sub(C, A), dl = len(d) || 1e-4, mx = (L1 + L2) * 0.998;
+      var dir = mul(d, 1 / dl);
+      if (dl > mx) { C = add(A, mul(dir, mx)); dl = mx; }
+      var a = (L1 * L1 - L2 * L2 + dl * dl) / (2 * dl), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+      var p = nrm(sub(pole, mul(dir, dot(pole, dir))));
+      return [add(add(A, mul(dir, a)), mul(p, h)), C];
+    }
+    // Una ripetizione: 0 = posizione alta, 1 = posizione bassa (eccentrica → pausa → concentrica → pausa)
+    function repDepth(t) {
+      t = t - Math.floor(t);
+      if (t < 0.42) return sm(t / 0.42);
+      if (t < 0.5) return 1;
+      if (t < 0.88) return 1 - sm((t - 0.5) / 0.38);
+      return 0;
+    }
+
+    function torso(P, pel, up) {
+      P.pel = pel; P.up = up;
+      P.chest = add(pel, mul(up, BD.torso));
+      P.headC = add(P.chest, mul(up, BD.neck + BD.head));
+      for (var s = 0; s < 2; s++) P.sh[s] = add(P.chest, V(0, -0.025, 0.19 * (s ? 1 : -1)));
+    }
+    function legs(P, ankX, pole, fz) {
+      for (var s = 0; s < 2; s++) {
+        var g = s ? 1 : -1;
+        var hip = add(P.pel, V(0, -0.02, 0.1 * g));
+        var r = ik(hip, V(ankX, 0.08, fz * g), BD.thigh, BD.shin, V(pole[0], pole[1], pole[2] * g));
+        P.hip[s] = hip; P.kn[s] = r[0]; P.an[s] = r[1];
+        P.heel[s] = add(r[1], V(-0.06, -0.072, 0)); P.toe[s] = add(r[1], V(0.17, -0.076, 0.035 * g));
+      }
+    }
+    function arms(P, target, grip, pole) {
+      for (var s = 0; s < 2; s++) {
+        var g = s ? 1 : -1;
+        var r = ik(P.sh[s], V(target[0], target[1], grip * g), BD.ua, BD.fa, V(pole[0], pole[1], pole[2] * g));
+        P.el[s] = r[0]; P.ha[s] = r[1];
+      }
+      P.bar = V((P.ha[0][0] + P.ha[1][0]) / 2, (P.ha[0][1] + P.ha[1][1]) / 2, 0);
+    }
+
+    var EX = {
+      squat: function (d, P) {
+        var px = lerp(0.01, -0.23, d), py = lerp(0.99, 0.45, d);
+        var phi = Math.asin(clamp((0.07 - px) / BD.torso, 0.06, 0.8));
+        torso(P, V(px, py, 0), V(Math.sin(phi), Math.cos(phi), 0));
+        legs(P, 0, V(1, 0, 0.3), 0.13);
+        var back = V(-Math.cos(phi), Math.sin(phi), 0);
+        var bar = add(add(P.chest, mul(back, 0.085)), mul(P.up, -0.03));
+        arms(P, bar, 0.36, V(back[0] * 0.5, -1, 0.35));
+        P.bar = bar;
+      },
+      deadlift: function (d, P) {
+        var phi = lerp(0.04, 1.0, d);
+        torso(P, V(lerp(0, -0.32, d), lerp(0.99, 0.58, d), 0), V(Math.sin(phi), Math.cos(phi), 0));
+        legs(P, 0, V(1, 0, 0.15), 0.13);
+        arms(P, V(0.09, lerp(0.88, 0.225, d), 0), 0.25, V(-0.4, 0, 1));
+      },
+      press: function (d, P) {
+        var s = 1 - d;
+        torso(P, V(0, 0.99, 0), nrm(V(-0.035 * d, 1, 0)));
+        legs(P, 0, V(1, 0, 0.1), 0.13);
+        var by = lerp(1.43, 2.07, s);
+        arms(P, V(lerp(0.14, 0, s) + 0.045 * Math.sin(Math.PI * s), by, 0), 0.25,
+          V(lerp(1, 0, s), lerp(-1.2, -0.2, s), lerp(0.35, 1, s)));
+        var bump = Math.exp(-Math.pow((by - 1.66) / 0.13, 2));
+        P.headC = add(P.headC, V(-0.06 * bump, 0, 0));
+      },
+      bench: function (d, P) {
+        var pel = V(0.2, 0.58, 0);
+        torso(P, pel, nrm(sub(V(-0.29, 0.61, 0), pel)));
+        P.headC = add(P.headC, V(0, -0.03, 0));
+        legs(P, 0.66, V(0.3, 1, 0.25), 0.24);
+        arms(P, V(-0.2, lerp(1.17, 0.75, d), 0), 0.38, V(0.25, -1, 0.9));
+      }
+    };
+    var CENTER = { squat: 0, deadlift: 0, press: 0, bench: 0.1 };
+
+    // Parti del corpo: tipo (0 osso, 1 tronco, 2 testa, 3 bilanciere, 4 disco), giunti, raggi, peso particelle
+    var PARTS = [];
+    function part(k, a, b, s, r0, r1, w) { PARTS.push({ k: k, a: a, b: b, s: s, r0: r0, r1: r1, w: w }); }
+    part(1, 'pel', 'chest', -1, 0, 0, 0.2);
+    part(2, 'headC', null, -1, BD.head, 0, 0.075);
+    part(0, 'chest', 'headC', -1, 0.045, 0.04, 0.012);
+    for (var side = 0; side < 2; side++) {
+      part(0, 'sh', 'el', side, 0.05, 0.042, 0.042);
+      part(0, 'el', 'ha', side, 0.04, 0.03, 0.036);
+      part(0, 'hip', 'kn', side, 0.078, 0.056, 0.062);
+      part(0, 'kn', 'an', side, 0.056, 0.038, 0.048);
+      part(0, 'heel', 'toe', side, 0.034, 0.026, 0.02);
+    }
+    part(3, 'bar', null, -1, 0.62, 0.014, 0.05);
+    [-0.49, -0.43, 0.43, 0.49].forEach(function (z, i) { part(4, 'bar', null, z, (i === 0 || i === 3) ? 0.2 : 0.225, 0, 0.055); });
+    var NP = PARTS.length;
+    // Linee dello scheletro (rendono la silhouette leggibile anche in piccolo)
+    var BONES = [['pel', -1, 'chest', -1], ['chest', -1, 'headC', -1]];
+    for (side = 0; side < 2; side++) {
+      BONES.push(['chest', -1, 'sh', side], ['sh', side, 'el', side], ['el', side, 'ha', side],
+        ['pel', -1, 'hip', side], ['hip', side, 'kn', side], ['kn', side, 'an', side], ['heel', side, 'toe', side]);
+    }
+    function J(P, name, s) { return s >= 0 && P[name].length === 2 && typeof P[name][0] !== 'number' ? P[name][s] : P[name]; }
+
+    var COLS = ['rgba(37,99,235,0.5)', 'rgba(59,130,246,0.8)', 'rgba(130,178,255,0.95)', 'rgba(228,238,255,1)'];
+
+    function Figure(ex, n) {
+      this.ex = EX[ex] ? ex : 'squat'; this.n = n; this.t = 0;
+      this.P = { sh: [], el: [], ha: [], hip: [], kn: [], an: [], heel: [], toe: [] };
+      var tw = 0, j, i, k = 0;
+      for (j = 0; j < NP; j++) tw += PARTS[j].w;
+      this.pi = new Uint8Array(n); this.u = new Float32Array(n); this.ang = new Float32Array(n); this.rf = new Float32Array(n);
+      for (j = 0; j < NP; j++) {
+        var cnt = Math.round(n * PARTS[j].w / tw);
+        for (i = 0; i < cnt && k < n; i++, k++) this.seed(k, j, (i + Math.random()) / cnt);
+      }
+      for (; k < n; k++) this.seed(k, 0, Math.random());
+      this.X = new Float32Array(n); this.Y = new Float32Array(n); this.Z = new Float32Array(n);
+      this.sx = new Float32Array(n); this.sy = new Float32Array(n); this.ss = new Float32Array(n);
+      this.b = new Uint8Array(n);
+      this.F = []; for (j = 0; j < NP; j++) this.F.push({ ax: 0, ay: 0, az: 0, dx: 0, dy: 0, dz: 0, e1: [0, 0, 1], e2: [0, 1, 0] });
+      this.pose(0);
+    }
+    Figure.prototype.seed = function (k, j, u) {
+      this.pi[k] = j; this.u[k] = u; this.ang[k] = Math.random() * TAU;
+      this.rf[k] = Math.random() < 0.78 ? 1 : 0.3 + Math.random() * 0.6;
+    };
+    Figure.prototype.pose = function (d) { this.d = d; EX[this.ex](d, this.P); };
+    Figure.prototype.setEx = function (ex) { if (EX[ex] && ex !== this.ex) { this.ex = ex; this.pose(this.d || 0); return true; } return false; };
+    Figure.prototype.step = function (dt, speed) { this.t += dt * (speed || 0.85); this.pose(repDepth(this.t)); };
+
+    // Proietta e disegna. cam: { cx, gy, unit, yaw, pitch, D }  ·  o: { alpha, build, scan, jit, dot, white, lines }
+    Figure.prototype.render = function (ctx, cam, o) {
+      var P = this.P, F = this.F, n = this.n, j, i;
+      for (j = 0; j < NP; j++) {
+        var pt = PARTS[j], f = F[j], A = J(P, pt.a, pt.s);
+        if (pt.k === 3 || pt.k === 4) {
+          f.ax = A[0]; f.ay = A[1]; f.az = pt.k === 4 ? pt.s : 0;
+          continue;
+        }
+        f.ax = A[0]; f.ay = A[1]; f.az = A[2];
+        if (pt.k === 2) continue;
+        var B = J(P, pt.b, pt.s), D = sub(B, A), Dn = nrm(D);
+        f.dx = D[0]; f.dy = D[1]; f.dz = D[2];
+        var e1 = crs(Dn, [0, 0, 1]);
+        if (len(e1) < 1e-3) e1 = [1, 0, 0];
+        e1 = nrm(e1);
+        if (pt.k === 1) { f.e1 = [0, 0, 1]; f.e2 = e1; }
+        else { f.e1 = e1; f.e2 = nrm(crs(Dn, e1)); }
+      }
+      var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      var ox = CENTER[this.ex] || 0, unit = cam.unit, Dd = cam.D, cxp = cam.cx, cyc = cam.gy - 0.95 * unit;
+      var build = o.build == null ? 9 : o.build, scan = o.scan == null ? -9 : o.scan, jit = o.jit || 0;
+      var X = this.X, Y = this.Y, Z = this.Z, SX = this.sx, SY = this.sy, SS = this.ss, Bk = this.b;
+      var pi = this.pi, U = this.u, AN = this.ang, RF = this.rf;
+      for (i = 0; i < n; i++) {
+        var pj = pi[i], p = PARTS[pj], fr = F[pj], u = U[i], a = AN[i], r = RF[i], wx, wy, wz, c = Math.cos(a), s = Math.sin(a);
+        if (p.k === 0) {
+          var rr = (p.r0 + (p.r1 - p.r0) * u) * r;
+          wx = fr.ax + fr.dx * u + (fr.e1[0] * c + fr.e2[0] * s) * rr;
+          wy = fr.ay + fr.dy * u + (fr.e1[1] * c + fr.e2[1] * s) * rr;
+          wz = fr.az + fr.dz * u + (fr.e1[2] * c + fr.e2[2] * s) * rr;
+        } else if (p.k === 1) {
+          var lat = (0.14 + 0.07 * u * u) * (u > 0.9 ? 1 - (u - 0.9) * 2.6 : 1) * r, dep = (0.1 + 0.016 * u) * r;
+          wx = fr.ax + fr.dx * u + fr.e2[0] * s * dep;
+          wy = fr.ay + fr.dy * u + fr.e2[1] * s * dep;
+          wz = fr.az + fr.dz * u + c * lat;
+        } else if (p.k === 2) {
+          var ct = 1 - 2 * u, st = Math.sqrt(1 - ct * ct), hr = p.r0 * (r < 1 ? 0.6 : 0.97);
+          wx = fr.ax + st * c * hr * 0.92; wy = fr.ay + ct * hr * 1.14; wz = fr.az + st * s * hr;
+        } else if (p.k === 3) {
+          wx = fr.ax + c * p.r1; wy = fr.ay + s * p.r1; wz = (u * 2 - 1) * p.r0;
+        } else {
+          var pr = p.r0 * (r < 1 ? (r < 0.55 ? 0.16 : 0.62) : 1);
+          wx = fr.ax + c * pr; wy = fr.ay + s * pr; wz = fr.az + (u - 0.5) * 0.035;
+        }
+        if (jit) { wx += (Math.random() - 0.5) * jit; wy += (Math.random() - 0.5) * jit; wz += (Math.random() - 0.5) * jit; }
+        // camera: yaw attorno all'asse verticale, poi pitch (vista leggermente dall'alto)
+        var x1 = wx - ox, yy = wy - 0.95;
+        var cx1 = x1 * cy + wz * sy, cz1 = -x1 * sy + wz * cy;
+        var cY = yy * cp + cz1 * sp, cZ = -yy * sp + cz1 * cp;
+        X[i] = cx1; Y[i] = cY; Z[i] = cZ;
+        var sc = Dd / (Dd + cZ);
+        SX[i] = cxp + cx1 * unit * sc; SY[i] = cyc - cY * unit * sc; SS[i] = sc;
+        var bk;
+        if (wy > build) bk = 255;
+        else if (Math.abs(wy - build) < 0.07 || Math.abs(wy - scan) < 0.045) bk = 3;
+        else {
+          bk = cZ < -0.12 ? 2 : cZ < 0.14 ? 1 : 0;
+          if (p.k >= 3 && bk < 2) bk++;
+        }
+        Bk[i] = bk;
+      }
+      ctx.globalAlpha = o.alpha == null ? 1 : o.alpha;
+      // volumi (capsule traslucide): danno corpo e leggibilità alla silhouette
+      if (o.body !== false) this.volumes(ctx, cam, build, cyc);
+      // scheletro
+      if (o.lines !== false) {
+        ctx.strokeStyle = 'rgba(147,197,253,0.42)'; ctx.lineWidth = 1; ctx.beginPath();
+        var self = this;
+        BONES.forEach(function (bn) {
+          var a1 = J(P, bn[0], bn[1]), b1 = J(P, bn[2], bn[3]);
+          if (Math.min(a1[1], b1[1]) > build) return;
+          var pa = self.proj(a1, cam), pb = self.proj(b1, cam);
+          ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]);
+        });
+        ctx.stroke();
+      }
+      var dsz = o.dot || 1.5, wl = o.white || 0;
+      for (var q = 0; q < 4; q++) {
+        ctx.fillStyle = wl > 0.5 && q < 3 ? COLS[q + 1] : COLS[q];
+        for (i = 0; i < n; i++) {
+          if (Bk[i] !== q) continue;
+          var z = dsz * SS[i] * (q === 3 ? 1.25 : 1);
+          ctx.fillRect(SX[i] - z * 0.5, SY[i] - z * 0.5, z, z);
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+    Figure.prototype.volumes = function (ctx, cam, build, cyc) {
+      var P = this.P, u = cam.unit, j, pt, a, b, pa, pb;
+      ctx.save();
+      if (build < 9) { ctx.beginPath(); ctx.rect(-9999, cyc - (build - 0.95) * u, 29999, 29999); ctx.clip(); }
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(0,82,255,0.2)';
+      for (j = 0; j < NP; j++) {
+        pt = PARTS[j];
+        if (pt.k > 1) continue;
+        a = J(P, pt.a, pt.s); b = J(P, pt.b, pt.s); pa = this.proj(a, cam); pb = this.proj(b, cam);
+        ctx.lineWidth = (pt.k === 1 ? 0.3 : pt.r0 + pt.r1) * u * pa[2];
+        ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
+      }
+      if (this.ex === 'bench') {
+        // panca: imbottitura (faccia superiore) + montanti a terra
+        var self = this, C = [[-0.74, 0.47, -0.15], [0.34, 0.47, -0.15], [0.34, 0.47, 0.15], [-0.74, 0.47, 0.15]].map(function (q) { return self.proj(q, cam); });
+        ctx.fillStyle = 'rgba(37,99,235,0.18)'; ctx.strokeStyle = 'rgba(96,165,250,0.55)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(C[0][0], C[0][1]); for (j = 1; j < 4; j++) ctx.lineTo(C[j][0], C[j][1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(96,165,250,0.4)'; ctx.lineWidth = Math.max(1.5, 0.035 * u * C[0][2]); ctx.beginPath();
+        [-0.6, 0.22].forEach(function (x) {
+          var t1 = self.proj([x, 0.47, 0], cam), t2 = self.proj([x, 0, 0], cam), f1 = self.proj([x, 0, -0.2], cam), f2 = self.proj([x, 0, 0.2], cam);
+          ctx.moveTo(t1[0], t1[1]); ctx.lineTo(t2[0], t2[1]); ctx.moveTo(f1[0], f1[1]); ctx.lineTo(f2[0], f2[1]);
+        });
+        ctx.stroke();
+      }
+      var hc = this.proj(P.headC, cam);
+      ctx.fillStyle = 'rgba(0,82,255,0.24)';
+      ctx.beginPath(); ctx.ellipse(hc[0], hc[1], BD.head * u * hc[2] * 0.95, BD.head * u * hc[2] * 1.15, 0, 0, TAU); ctx.fill();
+      // bilanciere: barra + dischi (ellissi orientate con la camera)
+      var bar = P.bar, cyw = Math.abs(Math.cos(cam.yaw)), b0 = this.proj([bar[0], bar[1], -0.62], cam), b1 = this.proj([bar[0], bar[1], 0.62], cam);
+      ctx.strokeStyle = 'rgba(147,197,253,0.55)'; ctx.lineWidth = Math.max(1.5, 0.028 * u * b0[2]);
+      ctx.beginPath(); ctx.moveTo(b0[0], b0[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke();
+      ctx.fillStyle = 'rgba(37,99,235,0.16)'; ctx.strokeStyle = 'rgba(96,165,250,0.5)'; ctx.lineWidth = 1;
+      for (j = 0; j < NP; j++) {
+        pt = PARTS[j];
+        if (pt.k !== 4) continue;
+        pa = this.proj([bar[0], bar[1], pt.s], cam);
+        ctx.beginPath(); ctx.ellipse(pa[0], pa[1], Math.max(1, pt.r0 * u * pa[2] * cyw), pt.r0 * u * pa[2], 0, 0, TAU); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    };
+    Figure.prototype.proj = function (w, cam) {
+      var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      var x1 = w[0] - (CENTER[this.ex] || 0), yy = w[1] - 0.95, wz = w[2];
+      var cx1 = x1 * cy + wz * sy, cz1 = -x1 * sy + wz * cy;
+      var cY = yy * cp + cz1 * sp, cZ = -yy * sp + cz1 * cp, sc = cam.D / (cam.D + cZ);
+      return [cam.cx + cx1 * cam.unit * sc, cam.gy - 0.95 * cam.unit - cY * cam.unit * sc, sc];
+    };
+
+    // Base del proiettore: anelli a terra + cono di luce + pulviscolo che sale
+    var glowSprite = null;
+    function sprite() {
+      if (glowSprite) return glowSprite;
+      var c = document.createElement('canvas'); c.width = c.height = 128;
+      var g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      gr.addColorStop(0, 'rgba(96,165,250,0.9)'); gr.addColorStop(0.35, 'rgba(37,99,235,0.35)'); gr.addColorStop(1, 'rgba(0,82,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+      return (glowSprite = c);
+    }
+    function base(ctx, cam, a, time, motes) {
+      if (a <= 0) return;
+      var u = cam.unit, rx = 0.66 * u, ry = rx * Math.max(0.12, Math.sin(cam.pitch + 0.06)), gy = cam.gy;
+      ctx.globalAlpha = a;
+      // cono di luce verso l'alto
+      var top = gy - 2.05 * u, gr = ctx.createLinearGradient(0, gy, 0, top);
+      gr.addColorStop(0, 'rgba(0,82,255,0.16)'); gr.addColorStop(1, 'rgba(0,82,255,0)');
+      ctx.fillStyle = gr; ctx.beginPath();
+      ctx.moveTo(cam.cx - rx, gy); ctx.lineTo(cam.cx - rx * 0.55, top); ctx.lineTo(cam.cx + rx * 0.55, top); ctx.lineTo(cam.cx + rx, gy); ctx.closePath(); ctx.fill();
+      ctx.drawImage(sprite(), cam.cx - rx * 1.5, gy - ry * 1.9, rx * 3, ry * 3.8);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(96,165,250,0.55)'; ctx.beginPath(); ctx.ellipse(cam.cx, gy, rx, ry, 0, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = 'rgba(96,165,250,0.22)'; ctx.beginPath(); ctx.ellipse(cam.cx, gy, rx * 1.35, ry * 1.35, 0, 0, TAU); ctx.stroke();
+      // tacche rotanti sull'anello esterno
+      ctx.strokeStyle = 'rgba(147,197,253,0.6)'; ctx.lineWidth = 1.5; ctx.beginPath();
+      for (var k = 0; k < 3; k++) {
+        var st = time * 0.6 + k * TAU / 3;
+        ctx.moveTo(cam.cx + Math.cos(st) * rx * 1.35, gy + Math.sin(st) * ry * 1.35);
+        ctx.ellipse(cam.cx, gy, rx * 1.35, ry * 1.35, 0, st, st + 0.5);
+      }
+      ctx.stroke();
+      if (motes) {
+        ctx.fillStyle = 'rgba(147,197,253,0.8)';
+        for (var m = 0; m < motes.length; m++) {
+          var mo = motes[m], yv = ((time * mo.v + mo.o) % 1);
+          var mx = cam.cx + mo.x * rx * (1 - yv * 0.4), my = gy - yv * 2.0 * u + mo.z * ry;
+          ctx.globalAlpha = a * (1 - yv) * 0.8;
+          ctx.fillRect(mx, my, 1.4, 1.4);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    function makeMotes(k) {
+      var m = []; for (var i = 0; i < k; i++) m.push({ x: Math.random() * 2 - 1, z: Math.random() * 2 - 1, v: 0.12 + Math.random() * 0.2, o: Math.random() });
+      return m;
+    }
+    function exFromText(s) {
+      s = (s || '').toLowerCase();
+      if (/panca|bench/.test(s)) return 'bench';
+      if (/stacc|dead|rdl|sumo/.test(s)) return 'deadlift';
+      if (/lento|military|press|spint|overhead|ohp|shoulder/.test(s)) return 'press';
+      return 'squat';
+    }
+    return { Figure: Figure, base: base, sprite: sprite, makeMotes: makeMotes, exFromText: exFromText, repDepth: repDepth };
+  })();
+
+  // Palco per gli ologrammi nelle sezioni: un rAF condiviso, attivo solo quando sono visibili
+  var holoStages = [], holoRun = false, holoLast = 0;
+  function holoLoop(now) {
+    var dt = Math.min(0.05, (now - holoLast) / 1000 || 0.016); holoLast = now;
+    var any = false;
+    for (var i = 0; i < holoStages.length; i++) { var h = holoStages[i]; if (h.active) { any = true; h.frame(dt); } }
+    if (any) requestAnimationFrame(holoLoop); else holoRun = false;
+  }
+  function holoKick() { if (!holoRun && !REDUCED) { holoRun = true; holoLast = performance.now(); requestAnimationFrame(holoLoop); } }
+  function HoloStage(canvas, figs, opts) {
+    this.cv = canvas; this.ctx = canvas.getContext('2d'); this.figs = figs; this.o = opts || {};
+    this.time = Math.random() * 10; this.active = false; this.w = 0; this.h = 0;
+    this.motes = figs.map(function () { return Holo.makeMotes(FINE ? 16 : 10); });
+    var self = this;
+    this.resize();
+    var lw = window.innerWidth;
+    window.addEventListener('resize', function () { clearTimeout(self._t); self._t = setTimeout(function () { if (window.innerWidth !== lw || !self.w) { lw = window.innerWidth; self.resize(); } }, 150); });
+    window.addEventListener('load', function () { self.resize(); });
+    holoStages.push(this);
+    onView(canvas, function (v) { self.active = v; if (v) { if (REDUCED) self.frame(0); else holoKick(); } }, { rootMargin: '60px 0px' });
+  }
+  HoloStage.prototype.resize = function () {
+    var r = this.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    this.w = r.width; this.h = r.height; this.dpr = dpr;
+    this.cv.width = Math.max(1, Math.round(r.width * dpr)); this.cv.height = Math.max(1, Math.round(r.height * dpr));
+    if (REDUCED) this.frame(0);
+  };
+  HoloStage.prototype.frame = function (dt) {
+    var ctx = this.ctx, w = this.w, h = this.h, o = this.o;
+    if (!w || !h) return;
+    this.time += dt;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    var unit = Math.min(h * (o.hFrac || 0.8) / 2.15, (w / this.figs.length) * 0.9 / 1.5);
+    for (var i = 0; i < this.figs.length; i++) {
+      var f = this.figs[i], ph = f.phaseOff || 0;
+      if (REDUCED) f.pose(0.55); else f.step(dt, f.speed);
+      if (f.fade < 1) f.fade = Math.min(1, (f.fade || 0) + dt * 1.6);
+      var cam = { cx: w * (i + 0.5) / this.figs.length, gy: h * (o.ground || 0.9), unit: unit,
+        yaw: (f.yawBase || 0.7) + Math.sin(this.time * 0.32 + ph * 2) * 0.24, pitch: 0.14, D: 6 };
+      Holo.base(ctx, cam, 0.9, this.time + ph, this.motes[i]);
+      var flick = Math.random() < 0.015 ? 0.7 : 1;
+      var scan = ((this.time * 0.42 + ph) % 1.5) * 1.7 - 0.2;
+      f.render(ctx, cam, { alpha: flick * (f.fade == null ? 1 : f.fade), build: f.fade < 1 ? f.fade * 2.6 - 0.2 : null, scan: scan, dot: o.dot || 1.5 });
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  };
+
+
+  // Atleta ologramma: si materializza dal basso e chiude il lento avanti, ripetizione dopo ripetizione
+  try {
+    var cv = $('#holo-thanks');
+    if (cv && cv.getContext) {
+      var fig = new Holo.Figure('press', FINE ? 900 : 620);
+      fig.speed = 0.5; fig.yawBase = 0.7; fig.fade = REDUCED ? 1 : 0; fig.t = 0.62;
+      new HoloStage(cv, [fig], { hFrac: 0.72, ground: 0.88, dot: 1.55 });
+    }
+  } catch (e) { if (window.console) console.error(e); }
+})();
+</script>
+</body>
+</html>
