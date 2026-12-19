@@ -786,6 +786,9 @@ input[type=number].input { -moz-appearance: textfield; }
 /* icona del banner: dischi bianchi, bilanciere cobalto */
 .fb-icon svg rect { fill: #fff; }
 .fb-icon svg rect:nth-child(3) { fill: var(--cobalt); }
+
+/* invio della candidatura in corso */
+#lever-form.is-sending button[type="submit"] { opacity: .55; cursor: progress; }
 </style>
 </head>
 <body>
@@ -4354,6 +4357,39 @@ input[type=number].input { -moz-appearance: textfield; }
       });
     });
     updateForm();
+
+    /* INVIO: la candidatura parte in background verso Formspree e, appena
+       Formspree conferma la ricezione, si apre la nostra grazie.html.
+       (Formspree non applica il ritorno _next relativo e mostrerebbe la sua
+       pagina.) Se la richiesta non va a buon fine, il form si invia nel modo
+       classico: nessuna candidatura va persa. */
+    var sending = false, sendBtn = form.querySelector('button[type="submit"]');
+    function sendState(on) {
+      sending = on;
+      form.classList.toggle('is-sending', on);
+      if (on) form.setAttribute('aria-busy', 'true'); else form.removeAttribute('aria-busy');
+      if (sendBtn) sendBtn.disabled = on;
+    }
+    function nativeSubmit() { sendState(false); HTMLFormElement.prototype.submit.call(form); }
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData || !window.URL) return;   // browser datati: invio classico
+      e.preventDefault();
+      if (sending) return;
+      sendState(true);
+      var nextEl = form.querySelector('input[name="_next"]');
+      var next = new URL(nextEl && nextEl.value ? nextEl.value : 'grazie.html', window.location.href).href;
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+      var req = { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } };
+      if (ctl) req.signal = ctl.signal;
+      fetch(form.action, req).then(function (r) {
+        clearTimeout(timer);
+        if (r.ok) window.location.href = next;
+        else nativeSubmit();
+      }).catch(function () { clearTimeout(timer); nativeSubmit(); });
+    });
+    // tornando indietro dalla pagina grazie il form è di nuovo utilizzabile
+    window.addEventListener('pageshow', function (e) { if (e.persisted) sendState(false); });
   });
 
   /* ================================================================
